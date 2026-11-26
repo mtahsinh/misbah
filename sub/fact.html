@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../media/logo.svg" type="image/svg+xml">
-    <title>চরম সত্য - মিসবাহ</title>
+    <title>অপরিহার্য - মিসবাহ</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 
@@ -24,10 +24,10 @@
             <ul>
                 <li><a href="../index.html">প্রচ্ছদ</a></li>
                 <li class="dropdown">
-                    <a href="#" class="active">আলোচ্য</a>
+                    <a href="#" onclick="event.preventDefault();" class="active">আলোচ্য</a>
                     <ul class="dropdown-menu">
                         <li><a href="db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="fact.html">চরম সত্য</a></li>
+                        <li><a href="fact.html">অপরিহার্য</a></li>
                     </ul>
                 </li>
                 <li><a href="../about.html">উদ্দেশ্য</a></li>
@@ -46,18 +46,18 @@
         <ul id="mobile-menu-list">
             <li><a href="../index.html">প্রচ্ছদ</a></li>
             <li>
-                <a href="#" onclick="toggleMobileSub(event)">আলোচ্য ▾</a>
-                <ul class="mobile-sub-menu" id="mobile-sub">
+                <a href="#" onclick="toggleMobileSub(event, 'mobile-sec-alochyo')">আলোচ্য ▾</a>
+                <ul class="mobile-sub-menu" id="mobile-sec-alochyo">
                     <li><a href="db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="fact.html">চরম সত্য</a></li>
+                    <li><a href="fact.html">অপরিহার্য</a></li>
                 </ul>
             </li>
             <li><a href="../about.html">উদ্দেশ্য</a></li>
         </ul>
     </nav>
 
-    <header class="fact-hero">
-        <h1>চরম সত্য</h1>
+    <header class="fact-hero" style="background-color: #064e3b; padding: 70px 20px; text-align: center; color: white;">
+        <h1 style="font-size: 3rem; margin: 0;">অপরিহার্য</h1>
     </header>
 
     <div class="container boxed">
@@ -65,53 +65,46 @@
 
         <div class="topics-grid">
             <a href="../leaf/fact/islam_s.html" class="topic-card">
-
-                <div class="topic-icon">☪️</div>
-                <div class="topic-text">ইসলামের সার্বভৌমত্ব
-                </div>
+                <div class="topic-text">ইসলামের সার্বভৌমত্ব</div>
             </a>
 
             <a href="../leaf/fact/deforemation.html" class="topic-card">
-
-                <div class="topic-icon">⚠️</div>
                 <div class="topic-text">বাণী বিকৃতি</div>
             </a>
 
             <a href="../leaf/fact/deception.html" class="topic-card">
-
-                <div class="topic-icon">🌀</div>
                 <div class="topic-text">প্রতারণা</div>
             </a>
         </div>
     </div>
     <br>
 
-
     <footer>
-        <!-- <p>&copy; 2026 মিসবাহ | Al-Nur Educational Platform</p> -->
         <p class="text" style="color: gold; font-weight: bold; margin: 0;">السلام عليكم ورحمة الله وبركاته</p>
     </footer>
-
 
     <script>
         function toggleMobileMenu() {
             var menu = document.getElementById('mobile-menu-list');
             menu.classList.toggle('show');
         }
-        function toggleMobileSub(e) {
+        function toggleMobileSub(e, id) {
             e.preventDefault();
-            var sub = document.getElementById('mobile-sub');
-            sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            var targetId = id || 'mobile-sub';
+            var sub = document.getElementById(targetId);
+            if (sub) {
+                sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            }
         }
         window.onclick = function (event) {
             if (!event.target.matches('.hamburger') && !event.target.closest('#mobile-menu-list')) {
                 var menu = document.getElementById('mobile-menu-list');
-                if (menu.classList.contains('show')) {
+                if (menu && menu.classList.contains('show')) {
                     menu.classList.remove('show');
                 }
             }
         }
     </script>
-</body>
 
+</body>
 </html>

@@ -15,21 +15,22 @@
         <div class="nav-left">
             <a href="../../index.html" class="logo">মিসবাহ</a>
         </div>
+
         <div class="nav-center">
             <p class="bismillah">بسم الله الرحمن الرحيم</p>
         </div>
+
         <div class="nav-right">
             <ul>
                 <li><a href="../../index.html">প্রচ্ছদ</a></li>
                 <li class="dropdown">
-                    <a href="#" class="active">আলোচ্য</a>
+                    <a href="#" onclick="event.preventDefault();" class="active">আলোচ্য</a>
                     <ul class="dropdown-menu">
                         <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="../../sub/fact.html">চরম সত্য</a></li>
+                        <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
                     </ul>
                 </li>
                 <li><a href="../../about.html">উদ্দেশ্য</a></li>
-
             </ul>
         </div>
     </nav>
@@ -45,10 +46,10 @@
         <ul id="mobile-menu-list">
             <li><a href="../../index.html">প্রচ্ছদ</a></li>
             <li>
-                <a href="#" onclick="toggleMobileSub(event)">আলোচ্য ▾</a>
-                <ul class="mobile-sub-menu" id="mobile-sub">
+                <a href="#" onclick="toggleMobileSub(event, 'mobile-sec-alochyo')">আলোচ্য ▾</a>
+                <ul class="mobile-sub-menu" id="mobile-sec-alochyo">
                     <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="../../sub/fact.html">চরম সত্য</a></li>
+                    <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
                 </ul>
             </li>
             <li><a href="../../about.html">উদ্দেশ্য</a></li>
@@ -67,9 +68,9 @@
             <div class="section bangla-translation">"নিশ্চয় আল্লাহর নিকট একমাত্র দ্বীন হল ইসলাম"</div>
             <div class="reference-bar">📚 সূরা আলে ইমরান (৩:১৯)</div>
         </div>
-        <br>
+
         <div class="dua-card">
-            <div class="section arabic-verse"> وَمَن يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَن يُقْبَلَ مِنْهُ وَهُوَ
+            <div class="section arabic-verse">وَمَن يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَن يُقْبَلَ مِنْهُ وَهُوَ
                 فِي الْآخِرَةِ مِنَ
                 الْخَاسِرِينَ</div>
             <div class="section english-translation">"And whoever desires other than Islam as religion—never will it be
@@ -80,46 +81,47 @@
                 এবং আখেরাতে সে ব্যক্তি ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হবে"</div>
             <div class="reference-bar">📚 সূরা আলে ইমরান (৩:৮৫)</div>
         </div>
-        <br>
+
         <div class="dua-card">
-            <div class="section arabic-verse"> هُوَ الَّذِي أَرْسَلَ رَسُولَهُ بِالْهُدَىٰ وَدِينِ الْحَقِّ لِيُظْهِرَهُ
+            <div class="section arabic-verse">هُوَ الَّذِي أَرْسَلَ رَسُولَهُ بِالْهُدَىٰ وَدِينِ الْحَقِّ لِيُظْهِرَهُ
                 عَلَى الدِّينِ كُلِّهِ
                 وَلَوْ كَرِهَ الْمُشْرِكُونَ</div>
             <div class="section english-translation">"It is He who has sent His Messenger with guidance and the religion
                 of truth to manifest it over
                 all religion, although those who associate others with Allah dislike it"</div>
-            <div class="section bangla-translation"> "তিনিই সেই সত্তা যিনি তাঁর রসূলকে হেদায়াত ও সত্য দ্বীন সহকারে
+            <div class="section bangla-translation">"তিনিই সেই সত্তা যিনি তাঁর রসূলকে হেদায়াত ও সত্য দ্বীন সহকারে
                 পাঠিয়েছেন, যেন একে অন্য সমস্ত
                 দ্বীনের ওপর জয়যুক্ত করেন, যদিও মুশরিকরা তা অপছন্দ করে"</div>
-            <div class="reference-bar"> 📚 সূরা আত-তাওবা (৯:৩৩)</div>
+            <div class="reference-bar">📚 সূরা আত-তাওবা (৯:৩৩)</div>
         </div>
     </div>
 
     <footer>
-
         <p class="text" style="color: gold; font-weight: bold; margin: 0;">السلام عليكم ورحمة الله وبركاته</p>
     </footer>
-
 
     <script>
         function toggleMobileMenu() {
             var menu = document.getElementById('mobile-menu-list');
             menu.classList.toggle('show');
         }
-        function toggleMobileSub(e) {
+        function toggleMobileSub(e, id) {
             e.preventDefault();
-            var sub = document.getElementById('mobile-sub');
-            sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            var targetId = id || 'mobile-sub';
+            var sub = document.getElementById(targetId);
+            if (sub) {
+                sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            }
         }
         window.onclick = function (event) {
             if (!event.target.matches('.hamburger') && !event.target.closest('#mobile-menu-list')) {
                 var menu = document.getElementById('mobile-menu-list');
-                if (menu.classList.contains('show')) {
+                if (menu && menu.classList.contains('show')) {
                     menu.classList.remove('show');
                 }
             }
         }
     </script>
-</body>
 
+</body>
 </html>

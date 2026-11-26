@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../media/logo.svg" type="image/svg+xml">
+    <title>নামাজ - মিসবাহ</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a href="../../index.html" class="logo">মিসবাহ</a>
+        </div>
+
+        <div class="nav-center">
+            <p class="bismillah">بسم الله الرحمن الرحيم</p>
+        </div>
+
+        <div class="nav-right">
+            <ul>
+                <li><a href="../../index.html">প্রচ্ছদ</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="event.preventDefault();" class="active">আলোচ্য</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
+                        <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
+                    </ul>
+                </li>
+                <li><a href="../../about.html">উদ্দেশ্য</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <nav class="mobile-nav">
+        <div class="mobile-top-bar">
+            <div class="m-left"><a href="../../index.html" class="logo">মিসবাহ</a></div>
+            <div class="m-center">
+                <p class="mobile-bismillah">بسم الله</p>
+            </div>
+            <div class="m-right"><button class="hamburger" onclick="toggleMobileMenu()">☰</button></div>
+        </div>
+        <ul id="mobile-menu-list">
+            <li><a href="../../index.html">প্রচ্ছদ</a></li>
+            <li>
+                <a href="#" onclick="toggleMobileSub(event, 'mobile-sec-alochyo')">আলোচ্য ▾</a>
+                <ul class="mobile-sub-menu" id="mobile-sec-alochyo">
+                    <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
+                    <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
+                </ul>
+            </li>
+            <li><a href="../../about.html">উদ্দেশ্য</a></li>
+        </ul>
+    </nav>
+
+    <div class="header">
+        নামাজ
+    </div>
+    <div class="master-container">
+        <div class="section-title">বৈঠকের দোয়াসমূহ</div>
+
+        <div class="dua-card">
+            <div class="section arabic-verse">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
+            <div class="section bangla-translation">আত্তাহিয়্যাতু লিল্লাহি ওয়াস্ সালাওয়াতু ওয়াত্ তায়্যিবাতু, আসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু, আসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন, আশহাদু আল-লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু।</div>
+            <div class="reference-bar">তাশাহুদ (আত্তাহিয়্যাতু)</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="section arabic-verse">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+            <div class="section bangla-translation">আল্লাহুম্মা সাল্লি ‘আলা মুহাম্মাদিঁউ ওয়া ‘আলা আ-লি মুহাম্মাদিন, কামা সাল্লাইতা ‘আলা ইবরা-হীমা ওয়া ‘আলা আ-লি ইবরা-হীম, ইন্নাকা হামীদুম মাজীদ, আল্লাহুম্মা বা-রিক ‘আলা মুহাম্মাদিঁউ ওয়া ‘আলা আ-লি মুহাম্মাদিন, কামা বা-রাকতা ‘আলা ইবরা-হীমা ওয়া ‘আলা আ-লি ইবরা-হীম, ইন্নাকা হামীদুম মাজীদ</div>
+            <div class="reference-bar">দরুদে ইব্রাহিম</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="section arabic-verse">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</div>
+            <div class="section bangla-translation">আল্লাহুম্মা ইন্নি জলামতু নাফসি জুলমান কাছীরাওঁ ওয়া লা ইয়াগফিরুজ জুনুবা ইল্লা আনতা, ফাগফিরলি মাগফিরাতাম মিন ইনদিকা, ওয়ার হামনি ইন্নাকা আনতাল গাফুরুর রহিম।</div>
+            <div class="reference-bar">দোয়া মাসুরা</div>
+        </div>
+
+        <div class="section-title">বেতরের দোয়া</div>
+
+        <div class="dua-card">
+            <div class="section arabic-verse">اَللَّهُمَّ اِنَّ نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِىْ عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلاَ نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَّفْجُرُكَ-اَللَّهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّىْ وَنَسْجُدُ وَاِلَيْكَ نَسْعَى وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشَى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ</div>
+            <div class="section bangla-translation">আল্লাহুম্মা ইন্না নাসতায়িনুকা ওয়া নাসতাগ ফিরুকা, ওয়ানু’মিনু বিকা ওয়া নাতাওয়াক্কালু আলাইকা ওয়া নুছনি আলাইকাল খাইর। ওয়া নাসকুরুকা ওয়ালা নাক ফুরুকা, ওয়ানাখলাউ উয়ানাত রুকু মাইয়্যাফযুরুকা। আল্লাহুম্মা ইয়্যাকানা’বুদু ওয়ালাকা নুছল্লি, ওয়ানাস জুদু ওয়া ইলাইকা নাসয়া; ওয়া নাহফিদু ওয়া নারজু রাহমাতাকা, ওয়া নাখশা আজাবাকা; ইন্না আজাবাকা বিলকুফফারি মুলহিক্।</div>
+            <div class="reference-bar">দোয়া কুনুত</div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="text" style="color: gold; font-weight: bold; margin: 0;">السلام عليكم ورحمة الله وبركاته</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            var menu = document.getElementById('mobile-menu-list');
+            menu.classList.toggle('show');
+        }
+        function toggleMobileSub(e, id) {
+            e.preventDefault();
+            var targetId = id || 'mobile-sub';
+            var sub = document.getElementById(targetId);
+            if (sub) {
+                sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+        window.onclick = function (event) {
+            if (!event.target.matches('.hamburger') && !event.target.closest('#mobile-menu-list')) {
+                var menu = document.getElementById('mobile-menu-list');
+                if (menu && menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

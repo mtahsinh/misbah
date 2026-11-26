@@ -4,54 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="media/logo.svg" type="image/svg+xml">
-    <title>মিসবাহ - অ্যাডমিন প্যানেল</title>
+    <title>মিসবাহ - ডাইনামিক অ্যাডমিন CMS</title>
     <link rel="stylesheet" href="assets/style.css">
     <style>
+        :root {
+            --primary: #064e3b;
+            --primary-hover: #0c6a51;
+            --gold: #fbbf24;
+            --gold-hover: #f59e0b;
+            --bg: #FFF8E7;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --blue: #2563eb;
+        }
+
         body {
-            background-color: #FFF8E7;
-            font-family: Arial, sans-serif;
-            color: #333;
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         .admin-nav {
-            background-color: #064e3b;
-            color: #fbbf24;
-            padding: 15px 30px;
+            background-color: var(--primary);
+            color: var(--gold);
+            padding: 16px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
         }
 
         .admin-nav h1 {
             margin: 0;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .admin-nav a {
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-actions a, .nav-actions button {
             color: white;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: color 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
-        .admin-nav a:hover {
-            color: #fbbf24;
+        .nav-actions a:hover, .nav-actions button:hover {
+            background: var(--gold);
+            color: var(--primary);
+            border-color: var(--gold);
         }
 
         .admin-container {
-            max-width: 1100px;
-            margin: 40px auto;
+            max-width: 1250px;
+            margin: 30px auto;
             padding: 0 20px;
         }
 
         .dashboard-grid {
             display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 30px;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 25px;
+            align-items: start;
         }
 
         @media (max-width: 900px) {
@@ -61,473 +94,1635 @@
         }
 
         .card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid #f1f5f9;
+            padding-bottom: 12px;
         }
 
         .card h2 {
-            color: #064e3b;
-            margin-top: 0;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #fbbf24;
-            padding-bottom: 8px;
-            font-size: 1.4rem;
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 6px;
-            font-weight: bold;
-            color: #4b5563;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
         }
 
         .form-control {
             width: 100%;
-            padding: 10px 12px;
-            border: 1.5px solid #d1d5db;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             box-sizing: border-box;
-            transition: border-color 0.3s;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            background: #ffffff;
         }
 
         .form-control:focus {
-            border-color: #064e3b;
             outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
         }
 
         textarea.form-control {
             resize: vertical;
-            min-height: 80px;
+            min-height: 70px;
+        }
+
+        .arabic-text {
+            direction: rtl;
+            font-family: 'Traditional Arabic', 'Amiri', Tahoma, serif;
+            font-size: 1.25rem;
+            line-height: 1.7;
         }
 
         .btn {
-            background-color: #064e3b;
+            background-color: var(--primary);
             color: white;
             border: none;
-            padding: 12px 20px;
-            font-size: 1rem;
-            font-weight: bold;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s;
-            display: inline-block;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
         }
 
         .btn:hover {
-            background-color: #0c6a51;
-            transform: translateY(-2px);
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
         }
 
         .btn-gold {
-            background-color: #fbbf24;
-            color: #064e3b;
+            background-color: var(--gold);
+            color: var(--primary);
         }
 
         .btn-gold:hover {
-            background-color: #f59e0b;
+            background-color: var(--gold-hover);
         }
 
         .btn-danger {
-            background-color: #dc2626;
+            background-color: var(--danger);
             color: white;
         }
 
         .btn-danger:hover {
-            background-color: #b91c1c;
+            background-color: var(--danger-hover);
         }
 
-        .item-card {
-            border: 1px solid #e5e7eb;
-            background: #f9fafb;
+        .btn-secondary {
+            background-color: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+
+        .btn-xs {
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            border-radius: 5px;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .reorder-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 2px 7px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: #334155;
+            transition: all 0.15s;
+        }
+
+        .reorder-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        /* Site Structure UI */
+        .admin-section-block {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .admin-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .sec-tag {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            font-weight: normal;
+        }
+
+        .sec-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .sec-empty-hint {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 14px;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .cat-card {
+            border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 14px;
+            margin-bottom: 14px;
+            background: #fafaf9;
+            transition: box-shadow 0.2s;
+        }
+
+        .cat-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .cat-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cat-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cat-tag {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .leaf-tree {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+            border-top: 1px dashed var(--border);
+            padding-top: 8px;
+        }
+
+        .leaf-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            background: white;
+            border: 1px solid #f3f4f6;
+            font-size: 0.9rem;
+        }
+
+        .leaf-item:hover {
+            background: #f8fafc;
+        }
+
+        .leaf-title-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-count-badge {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        /* Dynamic Section & Block Builder */
+        .page-section-box {
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-title-label {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .content-card-box {
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
             position: relative;
         }
 
-        .item-card h3 {
-            margin-top: 0;
-            color: #374151;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
+        .card-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #cbd5e1;
         }
 
-        .remove-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
+        .card-title-label {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
         }
 
-        .arabic-input {
-            direction: rtl;
-            font-size: 1.3rem;
-            font-family: Georgia, serif;
+        .block-row {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
-        .structure-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .block-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 10px;
         }
 
-        .structure-list li {
-            padding: 10px 15px;
-            border-bottom: 1px solid #e5e7eb;
+        .block-type-select {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 8px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border);
+            background: #f1f5f9;
+        }
+
+        .block-type-arabic { color: #064e3b; border-color: #064e3b; }
+        .block-type-bangla { color: #1e40af; border-color: #1e40af; }
+        .block-type-english { color: #475569; border-color: #475569; }
+        .block-type-reference { color: #b45309; border-color: #b45309; }
+        .block-type-heading { color: #7c2d12; border-color: #7c2d12; }
+        .block-type-text { color: #334155; border-color: #334155; }
+        .block-type-note { color: #92400e; border-color: #f59e0b; }
+
+        /* Full Editor Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-content-lg {
+            background: white;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.2s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 18px 24px;
+            background: var(--primary);
+            color: white;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .structure-list li:last-child {
-            border-bottom: none;
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: var(--gold);
         }
 
-        .structure-list .leaf-list {
-            padding-left: 20px;
-            list-style: circle;
-            color: #6b7280;
-            font-size: 0.95rem;
-            margin: 5px 0 10px 0;
-        }
-
-        .structure-list .leaf-list li {
-            padding: 4px 0;
+        .modal-close-x {
+            background: transparent;
             border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
         }
     </style>
 </head>
 <body>
 
     <div class="admin-nav">
-        <h1>মিসবাহ অ্যাডমিন প্যানেল (Local CMS)</h1>
-        <a href="index.html" target="_blank">প্রচ্ছদ দেখুন ↗</a>
+        <h1><span>🕌</span> মিসবাহ CMS ড্যাশবোর্ড</h1>
+        <div class="nav-actions">
+            <a href="index.html" target="_blank">🌐 সাইট দেখুন</a>
+            <button onclick="exportSiteJson()">📥 ব্যাকআপ (JSON)</button>
+            <button onclick="document.getElementById('importFileInput').click()">📤 রিস্টোর (JSON)</button>
+            <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importSiteJson(event)">
+        </div>
     </div>
 
     <div class="admin-container">
+        <div id="serverConnectionAlert" style="display:none; background:#fee2e2; border-left:4px solid #dc2626; padding:12px 18px; margin-bottom:20px; border-radius:8px; color:#991b1b; font-weight:600;">
+            ⚠️ অ্যাডমিন সার্ভার যুক্ত নেই। টার্মিনালে <code>python3 admin_server.py</code> চালু আছে কিনা নিশ্চিত করুন।
+            <button class="btn btn-xs btn-danger" style="margin-left:10px;" onclick="loadStructure()">🔄 পুনরায় চেষ্টা করুন</button>
+        </div>
         <div class="dashboard-grid">
-            <!-- Left Column: Site Structure & Sub-page creation -->
+            <!-- Left Column: Site Structure, Section & Category Creation -->
             <div>
+                <!-- Section Creation Card -->
                 <div class="card">
-                    <h2>নতুন ক্যাটাগরি (Sub-Page)</h2>
-                    <form id="subPageForm">
-                        <div class="form-group">
-                            <label for="subId">ক্যাটাগরি আইডি (ইংরেজি, e.g. history):</label>
-                            <input type="text" id="subId" class="form-control" required placeholder="history">
+                    <div class="card-header-row">
+                        <h2>📁 নতুন বিভাগ (Section) যোগ করুন</h2>
+                    </div>
+                    <form id="createSectionForm">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="form-group">
+                                <label for="secId">বিভাগ আইডি (ইংরেজি, e.g. misc):</label>
+                                <input type="text" id="secId" class="form-control" required placeholder="misc">
+                            </div>
+                            <div class="form-group">
+                                <label for="secTitle">বিভাগ নাম (বাংলা, e.g. অন্যান্য):</label>
+                                <input type="text" id="secTitle" class="form-control" required placeholder="অন্যান্য">
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="subTitle">ক্যাটাগরি নাম (বাংলা, e.g. ইতিহাস):</label>
-                            <input type="text" id="subTitle" class="form-control" required placeholder="ইসলামের ইতিহাস">
-                        </div>
-                        <div class="form-group">
-                            <label for="subDesc">ক্যাটাগরি বিবরণ (Tagline, e.g. কুরআন ও হাদীসের দোয়া):</label>
-                            <input type="text" id="subDesc" class="form-control" placeholder="কুরআন ও হাদীস থেকে সংকলিত">
-                        </div>
-                        <div class="form-group">
-                            <label for="subHeaderImage">হেডার ব্যাকগ্রাউন্ড ইমেজ (Header Background Image):</label>
-                            <select id="subHeaderImage" class="form-control">
-                                <option value="">কোনটিই নয় (সবুজ ব্যাকগ্রাউন্ড)</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn">তৈরি করুন</button>
+                        <button type="submit" class="btn btn-sm btn-gold">✓ বিভাগ তৈরি করুন</button>
                     </form>
                 </div>
 
+                <!-- Category Creation Card -->
                 <div class="card">
-                    <h2>বর্তমান সাইট স্ট্রাকচার</h2>
-                    <div id="structureContainer">লোডিং...</div>
+                    <div class="card-header-row">
+                        <h2>➕ নতুন ক্যাটাগরি / সাব-সেকশন যোগ করুন</h2>
+                    </div>
+                    <form id="createCategoryForm">
+                        <div class="form-group">
+                            <label for="catSectionSelect">বিভাগ নির্বাচন করুন (Section):</label>
+                            <select id="catSectionSelect" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="catId">ক্যাটাগরি আইডি (ইংরেজি, e.g. history):</label>
+                            <input type="text" id="catId" class="form-control" required placeholder="history">
+                        </div>
+                        <div class="form-group">
+                            <label for="catTitle">ক্যাটাগরি নাম (বাংলা, e.g. ইসলামের ইতিহাস):</label>
+                            <input type="text" id="catTitle" class="form-control" required placeholder="ইসলামের ইতিহাস">
+                        </div>
+                        <div class="form-group">
+                            <label for="catDesc">ট্যাগলাইন / বিবরণ (Tagline, e.g. কুরআন ও হাদীসের দোয়া):</label>
+                            <input type="text" id="catDesc" class="form-control" placeholder="কুরআন ও হাদীস থেকে সংকলিত">
+                        </div>
+                        <div class="form-group">
+                            <label for="catHeaderImage">হেডার ব্যাকগ্রাউন্ড ছবি (Header Image):</label>
+                            <select id="catHeaderImage" class="form-control">
+                                <option value="">কোনটিই নয় (সবুজ ব্যাকগ্রাউন্ড)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">✓ ক্যাটাগরি তৈরি করুন</button>
+                    </form>
+                </div>
+
+                <!-- Site Structure Tree -->
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2>📁 বর্তমান সাইট স্ট্রাকচার</h2>
+                        <button class="btn btn-sm btn-secondary" onclick="loadStructure()">🔄 রিফ্রেশ</button>
+                    </div>
+                    <div id="structureContainer">লোড হচ্ছে...</div>
                 </div>
             </div>
 
-            <!-- Right Column: Leaf-page creation -->
-            <div class="card">
-                <h2>নতুন কন্টেন্ট পেইজ (Leaf-Page) তৈরি</h2>
-                <form id="leafPageForm">
-                    <div class="form-group">
-                        <label for="leafCategory">ক্যাটাগরি নির্বাচন করুন:</label>
-                        <select id="leafCategory" class="form-control" required>
-                            <option value="">নির্বাচন করুন</option>
-                        </select>
+            <!-- Right Column: Leaf Page Creation with Dynamic Blocks -->
+            <div>
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2>📝 নতুন কন্টেন্ট পাতা (Leaf Page) তৈরি</h2>
                     </div>
-                    <div class="form-group">
-                        <label for="leafFilename">ফাইলের নাম (ইংরেজি, e.g. doya.html):</label>
-                        <input type="text" id="leafFilename" class="form-control" required placeholder="doya.html">
-                    </div>
-                    <div class="form-group">
-                        <label for="leafTitle">পাতার শিরোনাম (e.g. দোয়া):</label>
-                        <input type="text" id="leafTitle" class="form-control" required placeholder="দোয়া সমূহ">
-                    </div>
-                    <div class="form-group">
-                        <label for="leafIcon">আইকন (Emoji, e.g. 🤲):</label>
-                        <input type="text" id="leafIcon" class="form-control" required placeholder="🤲">
-                    </div>
-                    <div class="form-group">
-                        <label for="leafSectionTitle">সেকশন শিরোনাম (e.g. দোয়া সমূহ:):</label>
-                        <input type="text" id="leafSectionTitle" class="form-control" required placeholder="দোয়া সমূহ:">
-                    </div>
+                    <form id="createLeafPageForm">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="leafCatSelect">ক্যাটাগরি নির্বাচন করুন:</label>
+                                <select id="leafCatSelect" class="form-control" required>
+                                    <option value="">নির্বাচন করুন</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="leafFilename">ফাইলের নাম (e.g. roza.html):</label>
+                                <input type="text" id="leafFilename" class="form-control" required placeholder="roza.html">
+                            </div>
+                        </div>
 
-                    <div id="itemsContainer">
-                        <h3>কন্টেন্ট কার্ডস (Cards)</h3>
-                        <!-- Dynamic content blocks will be loaded here -->
-                    </div>
+                        <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="leafTitle">পাতার শিরোনাম (e.g. রোজার বিধান):</label>
+                                <input type="text" id="leafTitle" class="form-control" required placeholder="রোজার বিধান">
+                            </div>
+                            <div class="form-group">
+                                <label for="leafIcon">আইকন (ঐচ্ছিক ইমোজি):</label>
+                                <input type="text" id="leafIcon" class="form-control" placeholder="🤲 (বা খালি রাখুন)">
+                            </div>
+                        </div>
 
-                    <button type="button" class="btn btn-gold" id="addItemBtn" style="margin-bottom: 20px;">+ নতুন কার্ড/আয়াত যোগ করুন</button>
-                    <br>
-                    <button type="submit" class="btn" style="width: 100%; padding: 15px;">পাতাটি তৈরি করুন</button>
-                </form>
+                        <hr style="border:none; border-top:1px solid #e2e8f0; margin: 20px 0;">
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:10px;">
+                            <h3 style="margin:0; color:var(--primary); font-size:1.15rem;">সেকশন ও ডাইনামিক কন্টেন্ট কার্ডস</h3>
+                            <button type="button" class="btn btn-sm btn-gold" onclick="addNewSectionToBuilder('createSectionsContainer')">+ নতুন সেকশন যোগ</button>
+                        </div>
+
+                        <div id="createSectionsContainer">
+                            <!-- Sections & Cards will be dynamically added here -->
+                        </div>
+
+                        <button type="submit" class="btn" style="width:100%; padding:14px; font-size:1.05rem; justify-content:center; margin-top:10px;">
+                            🚀 সম্পূর্ণ পাতা তৈরি ও সংরক্ষণ করুন
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Section Modal -->
+    <div class="modal-overlay" id="editSectionModal">
+        <div class="modal-content-lg" style="max-width: 480px;">
+            <div class="modal-header">
+                <h2>✏️ বিভাগ এডিট</h2>
+                <button class="modal-close-x" onclick="closeModal('editSectionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editSecId">
+                <div class="form-group">
+                    <label>বিভাগ আইডি (পরিবর্তনযোগ্য নয়):</label>
+                    <input type="text" id="editSecIdDisplay" class="form-control" disabled style="background:#f3f4f6;">
+                </div>
+                <div class="form-group">
+                    <label for="editSecTitle">বিভাগ নাম (বাংলা):</label>
+                    <input type="text" id="editSecTitle" class="form-control" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('editSectionModal')">বাতিল</button>
+                <button class="btn" onclick="saveSectionEdit()">💾 সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div class="modal-overlay" id="editCategoryModal">
+        <div class="modal-content-lg" style="max-width: 520px;">
+            <div class="modal-header">
+                <h2>✏️ ক্যাটাগরি এডিট</h2>
+                <button class="modal-close-x" onclick="closeModal('editCategoryModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editCatId">
+                <div class="form-group">
+                    <label>ক্যাটাগরি আইডি (পরিবর্তনযোগ্য নয়):</label>
+                    <input type="text" id="editCatIdDisplay" class="form-control" disabled style="background:#f3f4f6;">
+                </div>
+                <div class="form-group">
+                    <label for="editCatSectionSelect">বিভাগ (Section):</label>
+                    <select id="editCatSectionSelect" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="editCatTitle">ক্যাটাগরি নাম (বাংলা):</label>
+                    <input type="text" id="editCatTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCatDesc">ট্যাগলাইন / বিবরণ:</label>
+                    <input type="text" id="editCatDesc" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="editCatHeaderImage">হেডার ব্যাকগ্রাউন্ড ছবি:</label>
+                    <select id="editCatHeaderImage" class="form-control"></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('editCategoryModal')">বাতিল</button>
+                <button class="btn" onclick="saveCategoryEdit()">💾 সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Leaf Page Editor Modal -->
+    <div class="modal-overlay" id="editLeafPageModal">
+        <div class="modal-content-lg">
+            <div class="modal-header">
+                <h2 id="editPageModalHeader">✏️ পাতা এডিট</h2>
+                <button class="modal-close-x" onclick="closeModal('editLeafPageModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="fullEditCatId">
+                <input type="hidden" id="fullEditFilename">
+
+                <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 12px;">
+                    <div class="form-group">
+                        <label for="fullEditTitle">পাতার শিরোনাম:</label>
+                        <input type="text" id="fullEditTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullEditIcon">আইকন (ঐচ্ছিক ইমোজি):</label>
+                        <input type="text" id="fullEditIcon" class="form-control" placeholder="🤲">
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin: 20px 0 12px 0; flex-wrap:wrap; gap:10px;">
+                    <h3 style="margin:0; color:var(--primary); font-size:1.15rem;">সেকশন ও কন্টেন্ট কার্ডসসমূহ</h3>
+                    <button type="button" class="btn btn-sm btn-gold" onclick="addNewSectionToBuilder('fullEditSectionsContainer')">+ নতুন সেকশন যোগ</button>
+                </div>
+
+                <div id="fullEditSectionsContainer">
+                    <!-- Sections & Cards will be populated here by openLeafPageFullEdit -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('editLeafPageModal')">বাতিল</button>
+                <button class="btn" onclick="saveLeafPageFullEdit()">💾 সকল পরিবর্তন সংরক্ষণ করুন</button>
             </div>
         </div>
     </div>
 
     <script>
-        let itemIndex = 0;
+        const API_BASE = (window.location.protocol === 'file:' || window.location.port !== '8000') ? 'http://localhost:8000' : '';
+        let mediaFilesList = [];
+        let cachedSections = [];
+        let cardCounter = 0;
 
+        const BLOCK_TYPES = [
+            { id: 'arabic', label: '📖 আরবি (Arabic)', isRtl: true },
+            { id: 'bangla', label: '🇧🇩 বাংলা অনুবাদ (Bangla)', isRtl: false },
+            { id: 'english', label: '🇬🇧 ইংরেজি অনুবাদ (English)', isRtl: false },
+            { id: 'reference', label: '📚 রেফারেন্স / সূত্র (Reference)', isRtl: false },
+            { id: 'heading', label: '📌 সাব-শিরোনাম (Heading)', isRtl: false },
+            { id: 'note', label: '💡 বিশেষ দ্রষ্টব্য (Note Box)', isRtl: false },
+            { id: 'text', label: '📝 সাধারণ ব্যাখ্যা (Plain Text)', isRtl: false }
+        ];
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        // Load structure
         function loadStructure() {
-            fetch('/api/structure')
-                .then(res => res.json())
+            fetch(`${API_BASE}/api/structure`)
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res.json();
+                })
                 .then(data => {
+                    document.getElementById('serverConnectionAlert').style.display = 'none';
                     const container = document.getElementById('structureContainer');
-                    const select = document.getElementById('leafCategory');
-                    
-                    container.innerHTML = '';
-                    select.innerHTML = '<option value="">নির্বাচন করুন</option>';
+                    const leafCatSelect = document.getElementById('leafCatSelect');
+                    const catSectionSelect = document.getElementById('catSectionSelect');
 
-                    if (!data.categories || data.categories.length === 0) {
-                        container.innerHTML = '<p>কোন ক্যাটাগরি পাওয়া যায়নি।</p>';
+                    container.innerHTML = '';
+                    leafCatSelect.innerHTML = '<option value="">নির্বাচন করুন</option>';
+                    catSectionSelect.innerHTML = '';
+
+                    // Robust fallback: if sections missing or empty but categories exist
+                    if ((!data.sections || data.sections.length === 0) && data.categories && data.categories.length > 0) {
+                        cachedSections = [
+                            { id: 'alochyo', title: 'আলোচ্য', categories: data.categories },
+                            { id: 'other', title: 'অন্যান্য', categories: [] }
+                        ];
+                    } else {
+                        cachedSections = data.sections || [];
+                    }
+
+                    if (cachedSections.length === 0) {
+                        container.innerHTML = '<p style="color:var(--text-muted); text-align:center;">কোন বিভাগ বা ক্যাটাগরি তৈরি করা হয়নি।</p>';
+                        const opt = document.createElement('option');
+                        opt.value = 'alochyo';
+                        opt.textContent = 'আলোচ্য (ডিফল্ট)';
+                        catSectionSelect.appendChild(opt);
                         return;
                     }
 
-                    const ul = document.createElement('ul');
-                    ul.className = 'structure-list';
+                    // Populate Section Select in Category Creation Form
+                    cachedSections.forEach(sec => {
+                        const opt = document.createElement('option');
+                        opt.value = sec.id;
+                        opt.textContent = `${sec.title} (${sec.id})`;
+                        catSectionSelect.appendChild(opt);
+                    });
 
-                    data.categories.forEach(cat => {
-                        // Populate structure
-                        const li = document.createElement('li');
-                        li.style.borderBottom = '1px solid #e5e7eb';
-                        li.style.paddingBottom = '10px';
-                        li.innerHTML = `
-                            <div><strong>${cat.title}</strong> <small style="color: #6b7280;">(sub/${cat.filename})</small></div>
-                            <button class="btn btn-danger" onclick="deleteSubPage('${cat.id}')" style="padding: 4px 8px; font-size: 0.8rem;">মুছুন</button>
-                        `;
-                        
-                        const leafUl = document.createElement('ul');
-                        leafUl.className = 'leaf-list';
-                        leafUl.style.listStyle = 'none';
-                        leafUl.style.paddingLeft = '10px';
-                        cat.pages.forEach(p => {
-                            const leafLi = document.createElement('li');
-                            leafLi.style.display = 'flex';
-                            leafLi.style.justifyContent = 'space-between';
-                            leafLi.style.alignItems = 'center';
-                            leafLi.style.padding = '4px 0';
-                            leafLi.style.borderBottom = '1px dashed #e5e7eb';
-                            leafLi.innerHTML = `
-                                <span>• ${p.title} (${p.filename})</span>
-                                <button class="btn btn-danger" onclick="deleteLeafPage('${cat.id}', '${p.filename}')" style="padding: 2px 6px; font-size: 0.7rem; margin-bottom: 2px;">মুছুন</button>
-                            `;
-                            leafUl.appendChild(leafLi);
+                    // Build Structure Tree and leafCatSelect
+                    cachedSections.forEach((sec, secIdx) => {
+                        // Leaf category optgroup
+                        const optGroup = document.createElement('optgroup');
+                        optGroup.label = `📁 ${sec.title}`;
+                        const secCats = sec.categories || [];
+                        secCats.forEach(c => {
+                            const opt = document.createElement('option');
+                            opt.value = c.id;
+                            opt.textContent = `${c.title} (${c.id})`;
+                            optGroup.appendChild(opt);
                         });
+                        if (secCats.length > 0) {
+                            leafCatSelect.appendChild(optGroup);
+                        }
 
-                        const wrapper = document.createElement('div');
-                        wrapper.style.marginBottom = '25px';
-                        wrapper.style.border = '1px solid #e5e7eb';
-                        wrapper.style.borderRadius = '10px';
-                        wrapper.style.padding = '15px';
-                        wrapper.style.background = '#ffffff';
-                        wrapper.appendChild(li);
-                        wrapper.appendChild(leafUl);
-                        
-                        container.appendChild(wrapper);
+                        // Section Box in Tree
+                        const secBlock = document.createElement('div');
+                        secBlock.className = 'admin-section-block';
 
-                        // Populate Category select dropdown
-                        const option = document.createElement('option');
-                        option.value = cat.id;
-                        option.textContent = cat.title;
-                        select.appendChild(option);
+                        let catsHtml = '';
+                        if (secCats.length === 0) {
+                            catsHtml = `<div class="sec-empty-hint">এই বিভাগে কোনো সাব-সেকশন নেই (০টি সাব-সেকশন)।</div>`;
+                        } else {
+                            secCats.forEach((cat, catIdx) => {
+                                const pages = cat.pages || [];
+                                let leafHtml = '';
+                                pages.forEach((p, pIdx) => {
+                                    leafHtml += `
+                                        <li class="leaf-item">
+                                            <div class="leaf-title-badge">
+                                                <button class="reorder-btn" title="উপরে নিন" onclick="movePage('${cat.id}', ${pIdx}, -1)">▲</button>
+                                                <button class="reorder-btn" title="নিচে নিন" onclick="movePage('${cat.id}', ${pIdx}, 1)">▼</button>
+                                                <strong>${p.title}</strong>
+                                                <span class="card-count-badge">${(p.sections ? p.sections.reduce((acc, s) => acc + (s.cards ? s.cards.length : 0), 0) : (p.cards || []).length)} কার্ড</span>
+                                                <small style="color:var(--text-muted);">(${p.filename})</small>
+                                            </div>
+                                            <div class="action-btns">
+                                                <button class="btn btn-xs btn-gold" onclick="openLeafPageFullEdit('${cat.id}', '${p.filename}')">✏️ এডিট</button>
+                                                <button class="btn btn-xs btn-danger" onclick="deleteLeafPage('${cat.id}', '${p.filename}')">🗑 মুছুন</button>
+                                            </div>
+                                        </li>
+                                    `;
+                                });
+
+                                catsHtml += `
+                                    <div class="cat-card">
+                                        <div class="cat-title-row">
+                                            <div class="cat-info">
+                                                <button class="reorder-btn" title="উপরে নিন" onclick="moveCategory('${sec.id}', ${catIdx}, -1)">▲</button>
+                                                <button class="reorder-btn" title="নিচে নিন" onclick="moveCategory('${sec.id}', ${catIdx}, 1)">▼</button>
+                                                <strong>${cat.title}</strong>
+                                                <span class="cat-tag">${cat.id}</span>
+                                                <small style="color:var(--text-muted);">${pages.length} পাতা</small>
+                                            </div>
+                                            <div class="action-btns">
+                                                <button class="btn btn-xs btn-secondary" onclick="openEditCategoryModal('${cat.id}')">✏️ ক্যাটাগরি এডিট</button>
+                                                <button class="btn btn-xs btn-danger" onclick="deleteCategory('${cat.id}')">🗑 মুছুন</button>
+                                            </div>
+                                        </div>
+                                        ${cat.description ? `<p style="font-size:0.85rem; color:var(--text-muted); margin:6px 0 0 0;">${cat.description}</p>` : ''}
+                                        <ul class="leaf-tree">
+                                            ${leafHtml || '<li style="color:var(--text-muted); font-size:0.85rem; padding:4px 0;">কোন পাতা নেই।</li>'}
+                                        </ul>
+                                    </div>
+                                `;
+                            });
+                        }
+
+                        secBlock.innerHTML = `
+                            <div class="admin-section-header">
+                                <div class="admin-section-title-wrap">
+                                    <button class="reorder-btn" title="বিভাগ উপরে নিন" onclick="moveSection(${secIdx}, -1)">▲</button>
+                                    <button class="reorder-btn" title="বিভাগ নিচে নিন" onclick="moveSection(${secIdx}, 1)">▼</button>
+                                    <span>📁 বিভাগ: ${sec.title}</span>
+                                    <span class="sec-tag">${sec.id}</span>
+                                    <span class="sec-badge">${secCats.length} টি সাব-সেকশন</span>
+                                </div>
+                                <div class="action-btns">
+                                    <button class="btn btn-xs btn-secondary" onclick="openEditSectionModal('${sec.id}')">✏️ বিভাগ এডিট</button>
+                                    <button class="btn btn-xs btn-danger" onclick="deleteSection('${sec.id}')">🗑 বিভাগ মুছুন</button>
+                                </div>
+                            </div>
+                            <div class="admin-section-body">
+                                ${catsHtml}
+                            </div>
+                        `;
+
+                        container.appendChild(secBlock);
                     });
                 })
                 .catch(err => {
-                    console.error("Error loading structure:", err);
-                    document.getElementById('structureContainer').innerHTML = 'লোড করা সম্ভব হয়নি।';
+                    console.error("Structure error:", err);
+                    document.getElementById('serverConnectionAlert').style.display = 'block';
+                    document.getElementById('structureContainer').innerHTML = '<p style="color:var(--danger); text-align:center;">সার্ভারের সাথে সংযোগ স্থাপন করা যায়নি। টার্মিনালে <code>python3 admin_server.py</code> চালু আছে কিনা দেখে নিন।</p>';
                 });
         }
 
-        function deleteSubPage(id) {
-            if (!confirm(`আপনি কি নিশ্চিত যে আপনি "${id}" ক্যাটাগরি এবং এর ভেতরের সকল কন্টেন্ট পাতা মুছে ফেলতে চান?`)) {
+        // Load media files
+        function loadMedia() {
+            fetch(`${API_BASE}/api/media`)
+                .then(res => res.json())
+                .then(data => {
+                    mediaFilesList = data.files || [];
+                    populateMediaSelect('catHeaderImage', '');
+                    populateMediaSelect('editCatHeaderImage', '');
+                })
+                .catch(err => console.warn('Media load error:', err));
+        }
+
+        function populateMediaSelect(elementId, selectedVal) {
+            const sel = document.getElementById(elementId);
+            if (!sel) return;
+            sel.innerHTML = '<option value="">কোনটিই নয় (সবুজ ব্যাকগ্রাউন্ড)</option>';
+            mediaFilesList.forEach(file => {
+                const opt = document.createElement('option');
+                opt.value = file;
+                opt.textContent = file;
+                if (file === selectedVal) opt.selected = true;
+                sel.appendChild(opt);
+            });
+        }
+
+        // --- SECTION ACTIONS ---
+        document.getElementById('createSectionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('secId').value.trim().toLowerCase();
+            const title = document.getElementById('secTitle').value.trim();
+
+            fetch(`${API_BASE}/api/create-section`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id, title })
+            })
+            .then(res => {
+                if (!res.ok) return res.json().then(d => { throw new Error(d.error || 'সার্ভার এরর'); });
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert('বিভাগ সফলভাবে তৈরি করা হয়েছে!');
+                    document.getElementById('createSectionForm').reset();
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + (data.error || 'অজানা ত্রুটি'));
+                }
+            })
+            .catch(err => alert('এরর: ' + err.message));
+        });
+
+        function openEditSectionModal(secId) {
+            const sec = cachedSections.find(s => s.id === secId);
+            if (!sec) {
+                alert('বিভাগ খুঁজে পাওয়া যায়নি। অনুগ্রহ করে রিফ্রেশ করুন।');
                 return;
             }
-            fetch('/api/delete-sub-page', {
+            document.getElementById('editSecId').value = sec.id;
+            document.getElementById('editSecIdDisplay').value = sec.id;
+            document.getElementById('editSecTitle').value = sec.title;
+            openModal('editSectionModal');
+        }
+
+        function saveSectionEdit() {
+            const id = document.getElementById('editSecId').value;
+            const title = document.getElementById('editSecTitle').value.trim();
+            if (!title) { alert('বিভাগ নাম দিন।'); return; }
+
+            fetch(`${API_BASE}/api/edit-section`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id, title })
+            })
+            .then(res => {
+                if (!res.ok) return res.json().then(d => { throw new Error(d.error || 'সার্ভার এরর'); });
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert('বিভাগ নাম সফলভাবে আপডেট করা হয়েছে!');
+                    closeModal('editSectionModal');
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + (data.error || 'অজানা ত্রুটি'));
+                }
+            })
+            .catch(err => alert('এরর: ' + err.message));
+        }
+
+        function deleteSection(id) {
+            if (!confirm(`আপনি কি নিশ্চিত যে '${id}' বিভাগ এবং এর ভেতরের সকল ক্যাটাগরি ও পাতা মুছে ফেলতে চান?`)) return;
+            fetch(`${API_BASE}/api/delete-section`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ id })
             })
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) return res.json().then(d => { throw new Error(d.error || 'সার্ভার এরর'); });
+                return res.json();
+            })
             .then(data => {
                 if (data.success) {
-                    alert('ক্যাটাগরি সফলভাবে মুছে ফেলা হয়েছে!');
+                    alert('বিভাগ সফলভাবে মুছে ফেলা হয়েছে!');
                     loadStructure();
                 } else {
-                    alert('ভুল হয়েছে: ' + data.error);
+                    alert('ভুল হয়েছে: ' + (data.error || 'অজানা ত্রুটি'));
                 }
-            });
+            })
+            .catch(err => alert('এরর: ' + err.message));
         }
 
-        function deleteLeafPage(category, filename) {
-            if (!confirm(`আপনি কি নিশ্চিত যে আপনি "${filename}" পাতাটি মুছে ফেলতে চান?`)) {
-                return;
-            }
-            fetch('/api/delete-leaf-page', {
+        function moveSection(currentIndex, delta) {
+            const secIds = cachedSections.map(s => s.id);
+            const targetIndex = currentIndex + delta;
+            if (targetIndex < 0 || targetIndex >= secIds.length) return;
+            const item = secIds.splice(currentIndex, 1)[0];
+            secIds.splice(targetIndex, 0, item);
+            fetch(`${API_BASE}/api/reorder-sections`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ category, filename })
+                body: JSON.stringify({ order: secIds })
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert('পাতাটি সফলভাবে মুছে ফেলা হয়েছে!');
-                    loadStructure();
-                } else {
-                    alert('ভুল হয়েছে: ' + data.error);
-                }
-            });
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) loadStructure();
+            })
+            .catch(err => alert('রিঅর্ডার করতে সমস্যা হয়েছে: ' + err.message));
         }
 
-        function addContentCard() {
-            itemIndex++;
-            const itemsContainer = document.getElementById('itemsContainer');
-            
-            const card = document.createElement('div');
-            card.className = 'item-card';
-            card.id = `itemCard_${itemIndex}`;
-            card.innerHTML = `
-                <h3>কার্ড #${itemIndex}</h3>
-                <button type="button" class="btn btn-danger btn-sm remove-btn" onclick="removeItemCard(${itemIndex})">মুছুন</button>
-                <div class="form-group">
-                    <label>আরবি আয়াত/দোয়া (ঐচ্ছিক):</label>
-                    <textarea class="form-control arabic-input" placeholder="رَبَّنَا..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>ইংরেজি অনুবাদ (ঐচ্ছিক):</label>
-                    <textarea class="form-control" placeholder="Our Lord..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>বাংলা অনুবাদ (ঐচ্ছিক):</label>
-                    <textarea class="form-control" placeholder="হে আমাদের প্রতিপালক..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>সূত্র/রেফারেন্স (ঐচ্ছিক):</label>
-                    <input type="text" class="form-control" placeholder="📚 সূরা আল-বাকারাহ - ২০১">
-                </div>
-            `;
-            itemsContainer.appendChild(card);
-        }
-
-        function removeItemCard(id) {
-            const card = document.getElementById(`itemCard_${id}`);
-            if (card) {
-                card.remove();
-            }
-        }
-
-        // Add initial content card
-        addContentCard();
-
-        document.getElementById('addItemBtn').addEventListener('click', addContentCard);
-
-        // Sub Page Creation Handler
-        document.getElementById('subPageForm').addEventListener('submit', function(e) {
+        // --- CATEGORY ACTIONS ---
+        document.getElementById('createCategoryForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const id = document.getElementById('subId').value;
-            const title = document.getElementById('subTitle').value;
-            const description = document.getElementById('subDesc').value;
-            const header_image = document.getElementById('subHeaderImage').value;
+            const section_id = document.getElementById('catSectionSelect').value;
+            const id = document.getElementById('catId').value.trim().toLowerCase();
+            const title = document.getElementById('catTitle').value.trim();
+            const description = document.getElementById('catDesc').value.trim();
+            const header_image = document.getElementById('catHeaderImage').value;
 
-            fetch('/api/create-sub-page', {
+            fetch(`${API_BASE}/api/create-category`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ id, title, description, header_image })
+                body: JSON.stringify({ section_id, id, title, description, header_image })
             })
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) return res.json().then(d => { throw new Error(d.error || 'সার্ভার এরর'); });
+                return res.json();
+            })
             .then(data => {
                 if (data.success) {
-                    alert('ক্যাটাগরি সফলভাবে তৈরি করা হয়েছে!');
-                    document.getElementById('subPageForm').reset();
+                    alert('ক্যাটাগরি সফলভাবে তৈরি করা হয়েছে!');
+                    document.getElementById('createCategoryForm').reset();
                     loadStructure();
                 } else {
-                    alert('ভুল হয়েছে: ' + data.error);
+                    alert('ভুল হয়েছে: ' + (data.error || 'অজানা ত্রুটি'));
                 }
-            });
+            })
+            .catch(err => alert('এরর: ' + err.message));
         });
 
-        // Leaf Page Creation Handler
-        document.getElementById('leafPageForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const category = document.getElementById('leafCategory').value;
-            const filename = document.getElementById('leafFilename').value;
-            const title = document.getElementById('leafTitle').value;
-            const icon = document.getElementById('leafIcon').value;
-            const section_title = document.getElementById('leafSectionTitle').value;
-
-            // Gather items
-            const items = [];
-            const itemCards = document.querySelectorAll('.item-card');
-            itemCards.forEach(card => {
-                const arabic = card.querySelector('.arabic-input').value;
-                const english = card.querySelectorAll('textarea')[1].value;
-                const bangla = card.querySelectorAll('textarea')[2].value;
-                const reference = card.querySelector('input').value;
-
-                items.push({ arabic, english, bangla, reference });
-            });
-
-            fetch('/api/create-leaf-page', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ category, filename, title, icon, section_title, items })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert('পাতাটি সফলভাবে তৈরি করা হয়েছে এবং সাইটের লিংকের সাথে যুক্ত করা হয়েছে!');
-                    document.getElementById('leafPageForm').reset();
-                    document.getElementById('itemsContainer').innerHTML = '<h3>কন্টেন্ট কার্ডস (Cards)</h3>';
-                    itemIndex = 0;
-                    addContentCard();
-                    loadStructure();
-                } else {
-                    alert('ভুল হয়েছে: ' + data.error);
-                }
-            });
-        });
-
-        function loadMediaFiles() {
-            fetch('/api/media')
-                .then(res => res.json())
+        function openEditCategoryModal(catId) {
+            fetch(`${API_BASE}/api/get-category?id=${encodeURIComponent(catId)}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('ক্যাটাগরি পাওয়া যায়নি');
+                    return res.json();
+                })
                 .then(data => {
-                    const select = document.getElementById('subHeaderImage');
-                    select.innerHTML = '<option value="">কোনটিই নয় (সবুজ ব্যাকগ্রাউন্ড)</option>';
-                    if (data.files) {
-                        data.files.forEach(file => {
-                            const option = document.createElement('option');
-                            option.value = file;
-                            option.textContent = file;
-                            select.appendChild(option);
+                    const cat = data.category;
+                    if (!cat) return;
+                    document.getElementById('editCatId').value = cat.id;
+                    document.getElementById('editCatIdDisplay').value = cat.id;
+                    document.getElementById('editCatTitle').value = cat.title;
+                    document.getElementById('editCatDesc').value = cat.description || '';
+
+                    // Populate Section Selector in modal
+                    const secSel = document.getElementById('editCatSectionSelect');
+                    secSel.innerHTML = '';
+                    cachedSections.forEach(s => {
+                        const opt = document.createElement('option');
+                        opt.value = s.id;
+                        opt.textContent = `${s.title} (${s.id})`;
+                        if (s.id === data.section_id) opt.selected = true;
+                        secSel.appendChild(opt);
+                    });
+
+                    populateMediaSelect('editCatHeaderImage', cat.header_image || '');
+                    openModal('editCategoryModal');
+                })
+                .catch(err => alert('এরর: ' + err.message));
+        }
+
+        function saveCategoryEdit() {
+            const id = document.getElementById('editCatId').value;
+            const section_id = document.getElementById('editCatSectionSelect').value;
+            const title = document.getElementById('editCatTitle').value.trim();
+            const description = document.getElementById('editCatDesc').value.trim();
+            const header_image = document.getElementById('editCatHeaderImage').value;
+
+            if (!title) { alert('ক্যাটাগরি নাম দিন।'); return; }
+
+            fetch(`${API_BASE}/api/edit-category`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id, section_id, title, description, header_image })
+            })
+            .then(res => {
+                if (!res.ok) return res.json().then(d => { throw new Error(d.error || 'সার্ভার এরর'); });
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert('ক্যাটাগরি সফলভাবে আপডেট করা হয়েছে!');
+                    closeModal('editCategoryModal');
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + (data.error || 'অজানা ত্রুটি'));
+                }
+            })
+            .catch(err => alert('এরর: ' + err.message));
+        }
+
+        function deleteCategory(id) {
+            if (!confirm(`আপনি কি নিশ্চিত যে '${id}' ক্যাটাগরি এবং এর ভেতরের সকল পাতা মুছে ফেলতে চান?`)) return;
+            fetch(`${API_BASE}/api/delete-category`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id })
+            })
+            .then(res => {
+                if (!res.ok) return res.json().then(d => { throw new Error(d.error || 'সার্ভার এরর'); });
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert('ক্যাটাগরি সফলভাবে মুছে ফেলা হয়েছে!');
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + (data.error || 'অজানা ত্রুটি'));
+                }
+            })
+            .catch(err => alert('এরর: ' + err.message));
+        }
+
+        function moveCategory(secId, currentIndex, delta) {
+            const sec = cachedSections.find(s => s.id === secId);
+            if (!sec || !sec.categories) return;
+            const cats = sec.categories.map(c => c.id);
+            const targetIndex = currentIndex + delta;
+            if (targetIndex < 0 || targetIndex >= cats.length) return;
+            const item = cats.splice(currentIndex, 1)[0];
+            cats.splice(targetIndex, 0, item);
+            fetch(`${API_BASE}/api/reorder-categories`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ section_id: secId, order: cats })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) loadStructure();
+            })
+            .catch(err => alert('রিঅর্ডার করতে সমস্যা হয়েছে: ' + err.message));
+        }
+
+        function movePage(catId, currentIndex, delta) {
+            let cat = null;
+            for (const s of cachedSections) {
+                const found = (s.categories || []).find(c => c.id === catId);
+                if (found) { cat = found; break; }
+            }
+            if (!cat || !cat.pages) return;
+            const pages = cat.pages.map(p => p.filename);
+            const targetIndex = currentIndex + delta;
+            if (targetIndex < 0 || targetIndex >= pages.length) return;
+            const item = pages.splice(currentIndex, 1)[0];
+            pages.splice(targetIndex, 0, item);
+            fetch(`${API_BASE}/api/reorder-pages`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ category: catId, order: pages })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) loadStructure();
+            });
+        }
+
+        function deleteLeafPage(catId, filename) {
+            if (!confirm(`আপনি কি নিশ্চিত যে '${filename}' পাতাটি মুছে ফেলতে চান?`)) return;
+            fetch(`${API_BASE}/api/delete-leaf-page`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ category: catId, filename })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('পাতাটি সফলভাবে মুছে ফেলা হয়েছে!');
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + data.error);
+                }
+            });
+        }
+
+        // --- CARD & BLOCK BUILDER FUNCTIONS ---
+        function createBlockElement(block = { type: 'arabic', content: '' }) {
+            const blockDiv = document.createElement('div');
+            blockDiv.className = 'block-row';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'block-header-row';
+
+            const select = document.createElement('select');
+            select.className = `block-type-select block-type-${block.type}`;
+            BLOCK_TYPES.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = t.label;
+                if (t.id === block.type) opt.selected = true;
+                select.appendChild(opt);
+            });
+
+            const actionDiv = document.createElement('div');
+            actionDiv.style.display = 'flex';
+            actionDiv.style.gap = '4px';
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'reorder-btn';
+            upBtn.textContent = '▲';
+            upBtn.title = 'উপরে নিন';
+            upBtn.onclick = () => {
+                const prev = blockDiv.previousElementSibling;
+                if (prev) blockDiv.parentNode.insertBefore(blockDiv, prev);
+            };
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'reorder-btn';
+            downBtn.textContent = '▼';
+            downBtn.title = 'নিচে নিন';
+            downBtn.onclick = () => {
+                const next = blockDiv.nextElementSibling;
+                if (next) blockDiv.parentNode.insertBefore(next, blockDiv);
+            };
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-xs btn-danger';
+            delBtn.textContent = '✕ মুছুন';
+            delBtn.onclick = () => blockDiv.remove();
+
+            actionDiv.appendChild(upBtn);
+            actionDiv.appendChild(downBtn);
+            actionDiv.appendChild(delBtn);
+
+            headerDiv.appendChild(select);
+            headerDiv.appendChild(actionDiv);
+
+            const textarea = document.createElement('textarea');
+            textarea.className = 'form-control block-content-input';
+            textarea.value = block.content || '';
+            textarea.placeholder = 'কন্টেন্ট লিখুন...';
+            if (block.type === 'arabic') {
+                textarea.classList.add('arabic-text');
+            }
+
+            select.onchange = () => {
+                select.className = `block-type-select block-type-${select.value}`;
+                if (select.value === 'arabic') {
+                    textarea.classList.add('arabic-text');
+                } else {
+                    textarea.classList.remove('arabic-text');
+                }
+            };
+
+            blockDiv.appendChild(headerDiv);
+            blockDiv.appendChild(textarea);
+            return blockDiv;
+        }
+
+        function createCardElement(card = null, cardNum = 1) {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'content-card-box';
+
+            const topBar = document.createElement('div');
+            topBar.className = 'card-top-bar';
+
+            const title = document.createElement('span');
+            title.className = 'card-title-label';
+            title.textContent = `কার্ড #${cardNum}`;
+
+            const topActions = document.createElement('div');
+            topActions.style.display = 'flex';
+            topActions.style.gap = '6px';
+            topActions.style.alignItems = 'center';
+
+            const addBlockBtn = document.createElement('button');
+            addBlockBtn.type = 'button';
+            addBlockBtn.className = 'btn btn-xs btn-gold';
+            addBlockBtn.textContent = '+ ব্লক যোগ';
+            addBlockBtn.onclick = () => {
+                blocksContainer.appendChild(createBlockElement({ type: 'text', content: '' }));
+            };
+
+            const upCardBtn = document.createElement('button');
+            upCardBtn.type = 'button';
+            upCardBtn.className = 'reorder-btn';
+            upCardBtn.textContent = '▲';
+            upCardBtn.title = 'কার্ড উপরে নিন';
+            upCardBtn.onclick = () => {
+                const prev = cardDiv.previousElementSibling;
+                if (prev) {
+                    cardDiv.parentNode.insertBefore(cardDiv, prev);
+                    reindexCards(cardDiv.parentNode);
+                }
+            };
+
+            const downCardBtn = document.createElement('button');
+            downCardBtn.type = 'button';
+            downCardBtn.className = 'reorder-btn';
+            downCardBtn.textContent = '▼';
+            downCardBtn.title = 'কার্ড নিচে নিন';
+            downCardBtn.onclick = () => {
+                const next = cardDiv.nextElementSibling;
+                if (next) {
+                    cardDiv.parentNode.insertBefore(next, cardDiv);
+                    reindexCards(cardDiv.parentNode);
+                }
+            };
+
+            const delCardBtn = document.createElement('button');
+            delCardBtn.type = 'button';
+            delCardBtn.className = 'btn btn-xs btn-danger';
+            delCardBtn.textContent = '🗑 কার্ড মুছুন';
+            delCardBtn.onclick = () => {
+                const parent = cardDiv.parentNode;
+                cardDiv.remove();
+                reindexCards(parent);
+            };
+
+            topActions.appendChild(addBlockBtn);
+            topActions.appendChild(upCardBtn);
+            topActions.appendChild(downCardBtn);
+            topActions.appendChild(delCardBtn);
+
+            topBar.appendChild(title);
+            topBar.appendChild(topActions);
+
+            const blocksContainer = document.createElement('div');
+            blocksContainer.className = 'card-blocks-container';
+
+            if (card && card.blocks && card.blocks.length > 0) {
+                card.blocks.forEach(b => {
+                    blocksContainer.appendChild(createBlockElement(b));
+                });
+            } else {
+                blocksContainer.appendChild(createBlockElement({ type: 'arabic', content: '' }));
+                blocksContainer.appendChild(createBlockElement({ type: 'bangla', content: '' }));
+                blocksContainer.appendChild(createBlockElement({ type: 'reference', content: '' }));
+            }
+
+            cardDiv.appendChild(topBar);
+            cardDiv.appendChild(blocksContainer);
+            return cardDiv;
+        }
+
+        function reindexCards(container) {
+            const cards = container.querySelectorAll('.content-card-box');
+            cards.forEach((c, idx) => {
+                const label = c.querySelector('.card-title-label');
+                if (label) label.textContent = `কার্ড #${idx + 1}`;
+            });
+        }
+
+        function addNewCardToBuilder(containerId) {
+            const container = document.getElementById(containerId);
+            const count = container.querySelectorAll('.content-card-box').length + 1;
+            container.appendChild(createCardElement(null, count));
+        }
+
+        function serializeCardsFromElement(containerEl) {
+            const cardBoxes = containerEl.querySelectorAll('.content-card-box');
+            const result = [];
+
+            cardBoxes.forEach((cBox, cIdx) => {
+                const blockRows = cBox.querySelectorAll('.block-row');
+                const blocks = [];
+                blockRows.forEach(bRow => {
+                    const typeSel = bRow.querySelector('.block-type-select');
+                    const textInput = bRow.querySelector('.block-content-input');
+                    const content = textInput ? textInput.value.trim() : '';
+                    if (content) {
+                        blocks.push({
+                            type: typeSel ? typeSel.value : 'text',
+                            content: content
                         });
                     }
-                })
-                .catch(err => console.error("Error loading media files:", err));
+                });
+                if (blocks.length > 0) {
+                    result.push({
+                        id: `c_${Date.now()}_${cIdx + 1}`,
+                        order: cIdx + 1,
+                        blocks: blocks
+                    });
+                }
+            });
+
+            return result;
         }
 
-        // Initial Load
-        loadStructure();
-        loadMediaFiles();
+        function createSectionElement(sectionData = null, secNum = 1) {
+            const secDiv = document.createElement('div');
+            secDiv.className = 'page-section-box';
+
+            const topBar = document.createElement('div');
+            topBar.className = 'section-top-bar';
+
+            const titleLabel = document.createElement('span');
+            titleLabel.className = 'section-title-label';
+            titleLabel.textContent = `সেকশন #${secNum}`;
+
+            const actions = document.createElement('div');
+            actions.style.display = 'flex';
+            actions.style.gap = '6px';
+            actions.style.alignItems = 'center';
+            actions.style.flexWrap = 'wrap';
+
+            const addCardBtn = document.createElement('button');
+            addCardBtn.type = 'button';
+            addCardBtn.className = 'btn btn-xs btn-gold';
+            addCardBtn.textContent = '+ নতুন কার্ড যোগ';
+            addCardBtn.onclick = () => {
+                const count = cardsContainer.querySelectorAll('.content-card-box').length + 1;
+                cardsContainer.appendChild(createCardElement(null, count));
+            };
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'reorder-btn';
+            upBtn.textContent = '▲';
+            upBtn.title = 'সেকশন উপরে নিন';
+            upBtn.onclick = () => {
+                const prev = secDiv.previousElementSibling;
+                if (prev) {
+                    secDiv.parentNode.insertBefore(secDiv, prev);
+                    reindexSections(secDiv.parentNode);
+                }
+            };
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'reorder-btn';
+            downBtn.textContent = '▼';
+            downBtn.title = 'সেকশন নিচে নিন';
+            downBtn.onclick = () => {
+                const next = secDiv.nextElementSibling;
+                if (next) {
+                    secDiv.parentNode.insertBefore(next, secDiv);
+                    reindexSections(secDiv.parentNode);
+                }
+            };
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-xs btn-danger';
+            delBtn.textContent = '🗑 সেকশন মুছুন';
+            delBtn.onclick = () => {
+                const parent = secDiv.parentNode;
+                if (parent.querySelectorAll('.page-section-box').length <= 1) {
+                    alert('পাতাটিতে অন্তত একটি সেকশন থাকতে হবে।');
+                    return;
+                }
+                secDiv.remove();
+                reindexSections(parent);
+            };
+
+            actions.appendChild(addCardBtn);
+            actions.appendChild(upBtn);
+            actions.appendChild(downBtn);
+            actions.appendChild(delBtn);
+
+            topBar.appendChild(titleLabel);
+            topBar.appendChild(actions);
+
+            const titleGroup = document.createElement('div');
+            titleGroup.className = 'form-group';
+
+            const titleInputLabel = document.createElement('label');
+            titleInputLabel.textContent = 'সেকশন শিরোনাম (e.g. রোজার নিয়মাবলী:):';
+
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.className = 'form-control section-title-input';
+            titleInput.placeholder = 'রোজার ফজিলত ও নিয়মাবলী:';
+            titleInput.value = (sectionData && sectionData.section_title) ? sectionData.section_title : '';
+
+            titleGroup.appendChild(titleInputLabel);
+            titleGroup.appendChild(titleInput);
+
+            const cardsContainer = document.createElement('div');
+            cardsContainer.className = 'section-cards-container';
+
+            const cards = (sectionData && sectionData.cards && sectionData.cards.length > 0) ? sectionData.cards : [];
+            if (cards.length === 0) {
+                cardsContainer.appendChild(createCardElement(null, 1));
+            } else {
+                cards.forEach((c, idx) => {
+                    cardsContainer.appendChild(createCardElement(c, idx + 1));
+                });
+            }
+
+            secDiv.appendChild(topBar);
+            secDiv.appendChild(titleGroup);
+            secDiv.appendChild(cardsContainer);
+            return secDiv;
+        }
+
+        function reindexSections(container) {
+            const sections = container.querySelectorAll('.page-section-box');
+            sections.forEach((s, idx) => {
+                const label = s.querySelector('.section-title-label');
+                if (label) label.textContent = `সেকশন #${idx + 1}`;
+            });
+        }
+
+        function addNewSectionToBuilder(containerId) {
+            const container = document.getElementById(containerId);
+            const count = container.querySelectorAll('.page-section-box').length + 1;
+            container.appendChild(createSectionElement(null, count));
+        }
+
+        function serializeSectionsFromContainer(containerId) {
+            const container = document.getElementById(containerId);
+            const secBoxes = container.querySelectorAll('.page-section-box');
+            const sections = [];
+
+            secBoxes.forEach(sBox => {
+                const titleInput = sBox.querySelector('.section-title-input');
+                const section_title = titleInput ? titleInput.value.trim() : '';
+                const cardsContainer = sBox.querySelector('.section-cards-container');
+                const cards = cardsContainer ? serializeCardsFromElement(cardsContainer) : [];
+                if (section_title || cards.length > 0) {
+                    sections.push({ section_title, cards });
+                }
+            });
+
+            return sections;
+        }
+
+        // --- CREATE LEAF PAGE SUBMISSION ---
+        document.getElementById('createLeafPageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const category = document.getElementById('leafCatSelect').value;
+            let filename = document.getElementById('leafFilename').value.trim();
+            const title = document.getElementById('leafTitle').value.trim();
+            const icon = document.getElementById('leafIcon').value.trim();
+
+            if (!category) { alert('অনুগ্রহ করে ক্যাটাগরি নির্বাচন করুন।'); return; }
+            if (!filename) { alert('ফাইলের নাম দিন।'); return; }
+            if (!filename.endsWith('.html')) filename += '.html';
+
+            const sections = serializeSectionsFromContainer('createSectionsContainer');
+            if (sections.length === 0) { alert('অন্তত একটি সেকশন বা কার্ড যোগ করুন।'); return; }
+            const section_title = sections[0].section_title || '';
+
+            fetch(`${API_BASE}/api/create-leaf-page`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ category, filename, title, icon, section_title, sections })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('পাতাটি সফলভাবে তৈরি ও রেন্ডার করা হয়েছে!');
+                    document.getElementById('createLeafPageForm').reset();
+                    document.getElementById('createSectionsContainer').innerHTML = '';
+                    addNewSectionToBuilder('createSectionsContainer');
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + data.error);
+                }
+            });
+        });
+
+        // --- FULL LEAF PAGE EDIT MODAL ---
+        function openLeafPageFullEdit(catId, filename) {
+            fetch(`${API_BASE}/api/get-leaf-page?category=${encodeURIComponent(catId)}&filename=${encodeURIComponent(filename)}`)
+                .then(res => res.json())
+                .then(data => {
+                    const page = data.page;
+                    if (!page) { alert('পাতা পাওয়া যায়নি'); return; }
+
+                    document.getElementById('fullEditCatId').value = catId;
+                    document.getElementById('fullEditFilename').value = filename;
+                    document.getElementById('editPageModalHeader').textContent = `✏️ পাতা এডিট: ${page.title} (${filename})`;
+                    document.getElementById('fullEditTitle').value = page.title || '';
+                    document.getElementById('fullEditIcon').value = page.icon || '';
+
+                    const container = document.getElementById('fullEditSectionsContainer');
+                    container.innerHTML = '';
+
+                    const sections = (page.sections && page.sections.length > 0)
+                        ? page.sections
+                        : [{ section_title: page.section_title || '', cards: page.cards || [] }];
+
+                    sections.forEach((sec, idx) => {
+                        container.appendChild(createSectionElement(sec, idx + 1));
+                    });
+
+                    openModal('editLeafPageModal');
+                })
+                .catch(err => alert('পাতা লোড করতে সমস্যা হয়েছে: ' + err));
+        }
+
+        function saveLeafPageFullEdit() {
+            const category = document.getElementById('fullEditCatId').value;
+            const filename = document.getElementById('fullEditFilename').value;
+            const title = document.getElementById('fullEditTitle').value.trim();
+            const icon = document.getElementById('fullEditIcon').value.trim();
+
+            if (!title) { alert('পাতার শিরোনাম দিন।'); return; }
+
+            const sections = serializeSectionsFromContainer('fullEditSectionsContainer');
+            const section_title = sections.length > 0 ? (sections[0].section_title || '') : '';
+
+            fetch(`${API_BASE}/api/edit-leaf-page`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ category, filename, title, icon, section_title, sections })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('পাতাটি সফলভাবে সম্পূর্ণ আপডেট ও রেন্ডার করা হয়েছে!');
+                    closeModal('editLeafPageModal');
+                    loadStructure();
+                } else {
+                    alert('ভুল হয়েছে: ' + data.error);
+                }
+            });
+        }
+
+        // --- EXPORT & IMPORT ---
+        function exportSiteJson() {
+            window.location.href = `${API_BASE}/api/export-data`;
+        }
+
+        function importSiteJson(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const json = JSON.parse(evt.target.result);
+                    if (!confirm('আপনি কি এই ব্যাকআপ ফাইলটি রিস্টোর করতে চান? বর্তমান সকল তথ্য প্রতিস্থাপিত হবে।')) return;
+                    fetch(`${API_BASE}/api/import-data`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(json)
+                    })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('সাইটের তথ্য সফলভাবে রিস্টোর ও রেন্ডার করা হয়েছে!');
+                            loadStructure();
+                        } else {
+                            alert('ভুল হয়েছে: ' + data.error);
+                        }
+                    });
+                } catch (err) {
+                    alert('ভুল JSON ফরম্যাট: ' + err);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            loadStructure();
+            loadMedia();
+            addNewSectionToBuilder('createSectionsContainer');
+        };
     </script>
 </body>
 </html>

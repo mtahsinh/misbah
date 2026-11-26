@@ -1,4 +1,13 @@
 /* General Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
@@ -88,13 +97,15 @@ nav ul li a.active {
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
+    right: 0;
+    left: auto;
     background-color: #064e3b;
     min-width: 180px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     padding: 0;
     z-index: 1001;
     border-top: none;
+    border-radius: 0 0 8px 8px;
     overflow: hidden;
 }
 
@@ -371,14 +382,16 @@ header.fact-hero h1 {
 
 /* Subjects Grid (index.html) */
 .subjects-grid {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 25px;
     margin-top: 35px;
 }
 
 .subject-card {
+    flex: 0 1 calc(33.333% - 18px);
+    min-width: 0;
     background: white;
     padding: 40px 30px;
     border-radius: 12px;
@@ -420,13 +433,15 @@ header.fact-hero h1 {
 
 /* Topics Grid */
 .topics-grid {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
 }
 
 .topic-card {
+    flex: 0 1 calc(33.333% - 14px);
+    min-width: 0;
     background: white;
     padding: 22px 25px;
     border-radius: 12px;
@@ -434,9 +449,11 @@ header.fact-hero h1 {
     color: #064e3b;
     display: flex;
     align-items: center;
-    gap: 18px;
+    justify-content: center;
+    gap: 12px;
     border: 1.5px solid #d4af37;
     transition: all 0.3s ease;
+    text-align: center;
 }
 
 .topic-card:hover {
@@ -479,6 +496,7 @@ header.fact-hero h1 {
         min-height: 90px;
         padding: 15px 20px;
         gap: 15px;
+        flex: 0 1 100%;
     }
 
     .topic-icon {
@@ -488,10 +506,6 @@ header.fact-hero h1 {
     .topic-index {
         width: 40px;
         height: 40px;
-    }
-
-    .topics-grid {
-        grid-template-columns: 1fr;
     }
 }
 
@@ -699,4 +713,125 @@ footer {
     background: #064e3b;
     color: white;
     margin-top: auto;
+}
+
+/* Responsiveness overrides for smartphone and tablet devices */
+@media (max-width: 992px) {
+    .subject-card {
+        flex: 0 1 calc(50% - 13px);
+    }
+    .topic-card {
+        flex: 0 1 calc(50% - 10px);
+    }
+}
+
+@media (max-width: 768px) {
+    .subject-card {
+        flex: 0 1 100%;
+    }
+    .topic-card {
+        flex: 0 1 100%;
+    }
+
+    .container.boxed, .master-container {
+        width: 95%;
+        padding: 20px 15px;
+        margin: 20px auto;
+    }
+
+    header.index-hero h1, header.db-hero h1, header.fact-hero h1, .about-header h1 {
+        font-size: 2rem;
+    }
+
+    header.index-hero p, .about-header p {
+        font-size: 1.1rem;
+    }
+
+    .about-header::after {
+        border-left-width: 40px;
+        border-right-width: 40px;
+        border-bottom-width: 35px;
+    }
+
+    .about-container {
+        margin-top: -30px;
+    }
+
+    .about-container .main-card, 
+    .about-container .info-card {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .arabic-verse {
+        font-size: 1.5rem;
+    }
+
+    .section {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+
+    .reference-bar {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Dynamic Card Block Styles */
+.dua-card h2, .card-heading {
+    color: #064e3b;
+    font-size: 1.35rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e1be4c;
+    padding-bottom: 6px;
+}
+
+.text-content {
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.note-content {
+    background-color: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    color: #92400e;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Site Section Styles */
+.section-group {
+    margin-bottom: 60px;
+}
+
+.empty-section-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 25px auto;
+    padding: 30px 20px;
+    background: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    text-align: center;
+    color: #64748b;
+    font-size: 1.05rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.empty-section-card p {
+    margin: 0;
+}
+
+.dropdown-empty {
+    color: #cbd5e1;
+    padding: 10px 18px;
+    display: block;
+    font-size: 0.9rem;
+    font-style: italic;
+    cursor: default;
 }

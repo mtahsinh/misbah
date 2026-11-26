@@ -15,21 +15,22 @@
         <div class="nav-left">
             <a href="../../index.html" class="logo">মিসবাহ</a>
         </div>
+
         <div class="nav-center">
             <p class="bismillah">بسم الله الرحمن الرحيم</p>
         </div>
+
         <div class="nav-right">
             <ul>
                 <li><a href="../../index.html">প্রচ্ছদ</a></li>
                 <li class="dropdown">
-                    <a href="#" class="active">আলোচ্য</a>
+                    <a href="#" onclick="event.preventDefault();" class="active">আলোচ্য</a>
                     <ul class="dropdown-menu">
                         <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="../../sub/fact.html">চরম সত্য</a></li>
+                        <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
                     </ul>
                 </li>
                 <li><a href="../../about.html">উদ্দেশ্য</a></li>
-
             </ul>
         </div>
     </nav>
@@ -45,10 +46,10 @@
         <ul id="mobile-menu-list">
             <li><a href="../../index.html">প্রচ্ছদ</a></li>
             <li>
-                <a href="#" onclick="toggleMobileSub(event)">আলোচ্য ▾</a>
-                <ul class="mobile-sub-menu" id="mobile-sub">
+                <a href="#" onclick="toggleMobileSub(event, 'mobile-sec-alochyo')">আলোচ্য ▾</a>
+                <ul class="mobile-sub-menu" id="mobile-sec-alochyo">
                     <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="../../sub/fact.html">চরম সত্য</a></li>
+                    <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
                 </ul>
             </li>
             <li><a href="../../about.html">উদ্দেশ্য</a></li>
@@ -62,21 +63,21 @@
         <div class="section-title">📖 কুরআনের আলোকে:</div>
 
         <div class="dua-card">
-            <div class="section arabic-verse"> ثُمَّ أَنتُمْ هَـٰؤُلَاءِ تَقْتُلُونَ أَنفُسَكُمْ وَتُخْرِجُونَ فَرِيقًا
+            <div class="section arabic-verse">ثُمَّ أَنتُمْ هَـٰؤُلَاءِ تَقْتُلُونَ أَنفُسَكُمْ وَتُخْرِجُونَ فَرِيقًا
                 مِّنكُم مِّن
                 دِيَارِهِمْ تَظَاهَرُونَ عَلَيْهِم بِالْإِثْمِ وَالْعُدْوَانِ وَإِن يَأْتُوكُمْ أُسَارَىٰ
                 تُفَادُوهُمْ وَهُوَ مُحَرَّمٌ عَلَيْكُمْ إِخْرَاجُهُمْ ۚ أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ
                 وَتَكْفُرُونَ بِبَعْضٍ ۚ فَمَا جَزَاءُ مَن يَفْعَلُ ذَٰلِكَ مِنكُمْ إِلَّا خِزْيٌ فِي الْحَيَاةِ
                 الدُّنْيَا ۖ وَيَوْمَ الْقِيَامَةِ يُرَدُّونَ إِلَىٰ أَشَدِّ الْعَذَابِ ۗ وَمَا اللَّهُ
                 بِغَافِلٍ عَمَّا تَعْمَلُونَ</div>
-            <div class="section english-translation"> "Then you kill one another and expel a group of you from their
+            <div class="section english-translation">"Then you kill one another and expel a group of you from their
                 homes. You attack them with sin
                 and injustice. And if they come to you as prisoners, you set them free for a ransom. And it is
                 not lawful for you to expel them. Do you then believe in some of the Book and disbelieve in
                 some? Those who do so will have no way except in the life of this world, and on the Day of
                 Resurrection they will be brought to the severest punishment. And Allah is not unaware of what
                 you do."</div>
-            <div class="section bangla-translation"> "অতঃপর তোমরাই পরস্পর খুনাখুনি করছ এবং তোমাদেরই একদলকে তাদের দেশ
+            <div class="section bangla-translation">"অতঃপর তোমরাই পরস্পর খুনাখুনি করছ এবং তোমাদেরই একদলকে তাদের দেশ
                 থেকে বহিস্কার করছ। তাদের
                 বিরুদ্ধে পাপ ও অন্যায়ের মাধ্যমে আক্রমণ করছ। আর যদি তারাই কারও বন্দী হয়ে তোমাদের কাছে আসে, তবে
                 বিনিময় নিয়ে তাদের মুক্ত করছ। অথচ তাদের বহিস্কার করাও তোমাদের জন্য অবৈধ। তবে কি তোমরা গ্রন্থের
@@ -85,31 +86,30 @@
                 সম্পর্কে বে-খবর নন। "</div>
             <div class="reference-bar">📚 সূরা বাকারা - ৮৫</div>
         </div>
+
         <div class="dua-card">
-            <div class="section arabic-verse"> وَمِنَ النَّاسِ مَن يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ
-                وَمَا هُم بِمُؤْمِنِينَ
-            </div>
-            <div class="section english-translation"> "And among the people are some who say, "We believe in Allah and
+            <div class="section arabic-verse">وَمِنَ النَّاسِ مَن يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ
+                وَمَا هُم بِمُؤْمِنِينَ</div>
+            <div class="section english-translation">"And among the people are some who say, "We believe in Allah and
                 the Last Day," but they are not
                 believers at all."</div>
             <div class="section bangla-translation">"আর মানুষের মধ্যে কিছু লোক এমন রয়েছে যারা বলে, আমরা আল্লাহ ও
                 পরকালের প্রতি ঈমান এনেছি অথচ আদৌ
                 তারা ঈমানদার নয়।"</div>
-            <div class="reference-bar"> 📚সূরা আল-বাকারাহ (২:৮)</div>
+            <div class="reference-bar">📚সূরা আল-বাকারাহ (২:৮)</div>
         </div>
 
         <div class="dua-card">
-            <div class="section arabic-verse"> يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا
+            <div class="section arabic-verse">يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا
                 أَنفُسَهُمْ وَمَا يَشْعُرُونَ</div>
-            <div class="section english-translation"> "They deceive Allah and the believers, but they deceive no one
+            <div class="section english-translation">"They deceive Allah and the believers, but they deceive no one
                 except themselves, and they do
                 not perceive it."</div>
             <div class="section bangla-translation">"তারা আল্লাহ এবং ঈমানদারগণকে ধোঁকা দেয়। অথচ এতে তারা নিজেদেরকে ছাড়া
                 অন্য কাউকে ধোঁকা দেয় না
                 অথচ তারা তা অনুভব করতে পারে না।"</div>
-            <div class="reference-bar"> 📚 সূরা আল-বাকারাহ (২:৯)</div>
+            <div class="reference-bar">📚 সূরা আল-বাকারাহ (২:৯)</div>
         </div>
-
 
         <div class="dua-card">
             <div class="section arabic-verse">إِنَّا أَنزَلْنَا التَّوْرَاةَ فِيهَا هُدًى وَنُورٌ ۚ يَحْكُمُ بِهَا
@@ -117,13 +117,12 @@
                 اسْتُحْفِظُوا مِن كِتَابِ اللَّهِ وَكَانُوا عَلَيْهِ شُهَدَاءَ ۚ فَلَا تَخْشَوُا النَّاسَ وَاخْشَوْنِ
                 وَلَا تَشْتَرُوا بِآيَاتِي ثَمَنًا قَلِيلًا ۚ وَمَن لَّمْ يَحْكُم بِمَا أَنزَلَ اللَّهُ فَأُولَٰئِكَ
                 هُمُ الْكَافِرُونَ</div>
-            <div class="section english-translation"> "Indeed, We sent down the Torah, in which was guidance and light.
+            <div class="section english-translation">"Indeed, We sent down the Torah, in which was guidance and light.
                 The prophets who submitted [to
                 Allah] judged by it for the Jews, as did the rabbis and scholars by that with which they were
                 entrusted of the Scripture of Allah, and they were witnesses thereto. So do not fear the people
                 but fear Me, and do not exchange My verses for a small price. And whoever does not judge by what
-                Allah has revealed - then it is those who are the disbelievers."
-            </div>
+                Allah has revealed - then it is those who are the disbelievers."</div>
             <div class="section bangla-translation">"নিশ্চয় আমি তাওরাত নাযিল করেছি, এতে ছিল হিদায়াত ও আলো। নবীগণ, যারা
                 অনুগত ছিল, তারা ইয়াহুদীদেরকে
                 এর মাধ্যমে ফয়সালা দিত এবং আল্লাহওয়ালা ও আলিমগণও (ফয়সালা দিত); কারণ তাদেরকে আল্লাহর কিতাবের রক্ষক
@@ -132,32 +131,29 @@
                 না, তারাই কাফির।"</div>
             <div class="reference-bar">📚 সূরা আল-মায়েদাহ, আয়াত ৪৪</div>
         </div>
-
-
-
-    </div>
     </div>
 
     <footer>
-
         <p class="text" style="color: gold; font-weight: bold; margin: 0;">السلام عليكم ورحمة الله وبركاته</p>
     </footer>
-
 
     <script>
         function toggleMobileMenu() {
             var menu = document.getElementById('mobile-menu-list');
             menu.classList.toggle('show');
         }
-        function toggleMobileSub(e) {
+        function toggleMobileSub(e, id) {
             e.preventDefault();
-            var sub = document.getElementById('mobile-sub');
-            sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            var targetId = id || 'mobile-sub';
+            var sub = document.getElementById(targetId);
+            if (sub) {
+                sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            }
         }
         window.onclick = function (event) {
             if (!event.target.matches('.hamburger') && !event.target.closest('#mobile-menu-list')) {
                 var menu = document.getElementById('mobile-menu-list');
-                if (menu.classList.contains('show')) {
+                if (menu && menu.classList.contains('show')) {
                     menu.classList.remove('show');
                 }
             }
@@ -165,5 +161,4 @@
     </script>
 
 </body>
-
 </html>

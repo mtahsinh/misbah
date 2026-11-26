@@ -21,14 +21,15 @@
         <div class="nav-right">
             <ul>
                 <li><a href="index.html" class="active">প্রচ্ছদ</a></li>
+                <!-- DESKTOP_NAV_START -->
                 <li class="dropdown">
-                    <a href="#">আলোচ্য</a>
+                    <a href="#" onclick="event.preventDefault();">আলোচ্য</a>
                     <ul class="dropdown-menu">
                         <li><a href="sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="sub/fact.html">চরম সত্য</a></li>
-                        <li><a href="sub/misc.html">অন্যান্য</a></li>
+                        <li><a href="sub/fact.html">অপরিহার্য</a></li>
                     </ul>
                 </li>
+                <!-- DESKTOP_NAV_END -->
                 <li><a href="about.html">উদ্দেশ্য</a></li>
 
             </ul>
@@ -45,14 +46,15 @@
         </div>
         <ul id="mobile-menu-list">
             <li><a href="index.html">প্রচ্ছদ</a></li>
+            <!-- MOBILE_NAV_START -->
             <li>
-                <a href="#" onclick="toggleMobileSub(event)">আলোচ্য ▾</a>
-                <ul class="mobile-sub-menu" id="mobile-sub">
+                <a href="#" onclick="toggleMobileSub(event, 'mobile-sec-alochyo')">আলোচ্য ▾</a>
+                <ul class="mobile-sub-menu" id="mobile-sec-alochyo">
                     <li><a href="sub/db.html">দোয়া ও বিধান</a></li>
-                    <li><a href="sub/fact.html">চরম সত্য</a></li>
-                    <li><a href="sub/misc.html">অন্যান্য</a></li>
+                    <li><a href="sub/fact.html">অপরিহার্য</a></li>
                 </ul>
             </li>
+            <!-- MOBILE_NAV_END -->
             <li><a href="about.html">উদ্দেশ্য</a></li>
         </ul>
     </nav>
@@ -63,24 +65,22 @@
     </header>
 
     <div class="container">
-        <h2 class="section-title"> আলোচ্য </h2>
-
-        <div class="subjects-grid">
+        <!-- SECTIONS_START -->
+        <section class="section-group">
+            <h2 class="section-title"> আলোচ্য </h2>
+            <div class="subjects-grid">
             <a href="sub/db.html" class="subject-card">
                 <h3>দোয়া ও বিধান</h3>
                 <p>নিশ্চয়ই আমি তোমাদের খুব কাছেই আছি</p>
             </a>
 
             <a href="sub/fact.html" class="subject-card">
-                <h3>চরম সত্য</h3>
-                <p>আল্লাহর ফয়সালাই শেষ কথা এবং এটাই চরম সত্য</p>
+                <h3>অপরিহার্য</h3>
+                <p>আল্লাহর ফয়সালাই শেষ কথা এবং এটাই সত্তা</p>
             </a>
-
-            <a href="sub/misc.html" class="subject-card">
-                <h3>অন্যান্য</h3>
-                <p></p>
-            </a>
-        </div>
+            </div>
+        </section>
+        <!-- SECTIONS_END -->
     </div>
 
     <footer>
@@ -94,10 +94,13 @@
             var menu = document.getElementById('mobile-menu-list');
             menu.classList.toggle('show');
         }
-        function toggleMobileSub(e) {
+        function toggleMobileSub(e, id) {
             e.preventDefault();
-            var sub = document.getElementById('mobile-sub');
-            sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            var targetId = id || 'mobile-sub';
+            var sub = document.getElementById(targetId);
+            if (sub) {
+                sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            }
         }
         window.onclick = function (event) {
             if (!event.target.matches('.hamburger') && !event.target.closest('#mobile-menu-list')) {

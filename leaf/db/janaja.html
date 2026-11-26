@@ -15,21 +15,22 @@
         <div class="nav-left">
             <a href="../../index.html" class="logo">মিসবাহ</a>
         </div>
+
         <div class="nav-center">
             <p class="bismillah">بسم الله الرحمن الرحيم</p>
         </div>
+
         <div class="nav-right">
             <ul>
                 <li><a href="../../index.html">প্রচ্ছদ</a></li>
                 <li class="dropdown">
-                    <a href="#" class="active">আলোচ্য</a>
+                    <a href="#" onclick="event.preventDefault();" class="active">আলোচ্য</a>
                     <ul class="dropdown-menu">
                         <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="../../sub/fact.html">চরম সত্য</a></li>
+                        <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
                     </ul>
                 </li>
                 <li><a href="../../about.html">উদ্দেশ্য</a></li>
-
             </ul>
         </div>
     </nav>
@@ -45,10 +46,10 @@
         <ul id="mobile-menu-list">
             <li><a href="../../index.html">প্রচ্ছদ</a></li>
             <li>
-                <a href="#" onclick="toggleMobileSub(event)">আলোচ্য ▾</a>
-                <ul class="mobile-sub-menu" id="mobile-sub">
+                <a href="#" onclick="toggleMobileSub(event, 'mobile-sec-alochyo')">আলোচ্য ▾</a>
+                <ul class="mobile-sub-menu" id="mobile-sec-alochyo">
                     <li><a href="../../sub/db.html">দোয়া ও বিধান</a></li>
-                        <li><a href="../../sub/fact.html">চরম সত্য</a></li>
+                    <li><a href="../../sub/fact.html">অপরিহার্য</a></li>
                 </ul>
             </li>
             <li><a href="../../about.html">উদ্দেশ্য</a></li>
@@ -59,217 +60,151 @@
         জানাজা
     </div>
     <div class="master-container">
-        <div class="master-container">
-            <div class="section-title">জানাজার নামাজ শিক্ষা:</div>
+        <div class="section-title">জানাজার নামাজ শিক্ষা:</div>
 
-            <div class="dua-card">
-                <div class="section bangla-translation">
-                    কাতারবদ্ধ হয়ে ইমামের পিছনে দাঁড়ানো।
-                    <br>
+        <div class="dua-card">
+            <div class="section bangla-translation">কাতারবদ্ধ হয়ে ইমামের পিছনে দাঁড়ানো।
+                    <br/>
                     ১. প্রথম তাকবিরের পর ছানা পাঠ।
-                    <br>
+                    <br/>
                     ২. দ্বিতীয় তাকবীরের পর দরুদে ইবরাহীম পাঠ।
-                    <br>
+                    <br/>
                     ৩. তৃতীয় তাকবিরের মৃত ব্যাক্তির জন্য দোয়া পাঠ।
-                    <br>
-                    ৪. চতুর্থ তাকবির দিয়ে সালাম ফিরিয়ে, হাত নামিয়ে জানাজার নামাজ শেষ করা ।
-                </div>
-                <div class="section bangla-translation">
-                    জানাজার নামাজের নিয়ত:
-                </div>
-                <div class="section arabic-verse">
-                    نَوَيْتُ اَنْ اُؤَدِّىَ لِلَّهِ تَعَا لَى اَرْبَعَ تَكْبِيْرَاتِ صَلَوةِ الْجَنَا زَةِ فَرْضَ
+                    <br/>
+                    ৪. চতুর্থ তাকবির দিয়ে সালাম ফিরিয়ে, হাত নামিয়ে জানাজার নামাজ শেষ করা ।</div>
+            <div class="section bangla-translation">জানাজার নামাজের নিয়ত:</div>
+            <div class="section arabic-verse">نَوَيْتُ اَنْ اُؤَدِّىَ لِلَّهِ تَعَا لَى اَرْبَعَ تَكْبِيْرَاتِ صَلَوةِ الْجَنَا زَةِ فَرْضَ
                     الْكِفَايَةِ وَالثَّنَا ءُ لِلَّهِ تَعَا لَى وَالصَّلَوةُ عَلَى النَّبِىِّ وَالدُّعَا ءُلِهَذَا
                     الْمَيِّتِ اِقْتِدَتُ بِهَذَا الاِْمَامِ مُتَوَجِّهًا اِلَى جِهَةِ الْكَعْبَةِ الشَّرِ يْفَةِ
-                    اَللَّهُ اَ
-                </div>
-                <div class="section english-translation">
-                    "I intend to perform four takbirs of the Janaza prayer, which is Fard-al-Kifayah, praising Allah,
+                    اَللَّهُ اَ</div>
+            <div class="section english-translation">"I intend to perform four takbirs of the Janaza prayer, which is Fard-al-Kifayah, praising Allah,
                     sending blessings upon the Prophet, and praying for the deceased, following this Imam, facing the
-                    Kaaba. Allahu Akbar."
-                </div>
-                <div class="section bangla-translation">
-                    <b>উচ্চারণ:</b> নাওয়াইতু আন উয়াদ্দিয়া লিল্লাহে তায়ালা আরবা আ তাকবীরাতে ছালাতিল জানাজাতে ফারজুল
+                    Kaaba. Allahu Akbar."</div>
+            <div class="section bangla-translation"><b>উচ্চারণ:</b> নাওয়াইতু আন উয়াদ্দিয়া লিল্লাহে তায়ালা আরবা আ তাকবীরাতে ছালাতিল জানাজাতে ফারজুল
                     কেফায়াতে আচ্ছানাউ লিল্লাহি তায়ালা ওয়াচ্ছালাতু আলান্নাবীয়্যে ওয়াদ্দোয়াউ লেহাযাল মাইয়্যেতে
                     এক্কতেদায়িতু বিহাযাল ইমাম মুতাওয়াজ্জিহান ইলা জিহাতিল কাবাতিশ শারিফাতে আল্লাহু আকবার।
-                    <br>
-                    <br>
+                    <br/>
+<br/>
 
                     এখানে নিয়তে ‘লেহাযাল মাইয়্যেতে’ পুরুষ/ছেলে লাশ হলে পড়তে হবে, আর লাশ নারী/মেয়ে হলে ‘লেহাযিহিল
                     মাইয়্যেতে’ বলতে হবে।
-                    <br>
-                    <br>
+                    <br/>
+<br/>
 
                     ⭐ আরবিতে নিয়ত বাধ্যতামূলক নয়। বাংলায় " আমি চার তাকবিরের সহিত ফরজে কিফায়া জানাজার নামাজ কিবলামুখী
                     হয়ে
                     ইমামের পিছনে দাঁড়িয়ে মরহুম ব্যক্তির (পুরুষ/মহিলার) জন্য দোয়া করার উদ্দেশ্যে আদায় করছি। আল্লাহু
                     আকবার।"
-                    <br>
+                    <br/>
                     অথবা মনে মনে করলেও চলবে ।
-                    <br>
-                </div>
-            </div>
-            <br>
-            <div class="dua-card">
-                <h2>১</h2>
-                <div class="section bangla-translation">
-                    <b>প্রথম তাকবীর (ছানা):</b> সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারা কাসমুকা ওয়া তায়ালা
+                    <br/></div>
+        </div>
+
+        <div class="dua-card">
+            <h2 class="card-heading">১</h2>
+            <div class="section bangla-translation"><b>প্রথম তাকবীর (ছানা):</b> সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারা কাসমুকা ওয়া তায়ালা
                     জাদ্দুকা, ওয়া জাল্লা ছানাউকা ওয়া লা ইলাহা গাইরুকা।
-                    <br>
-                    আরবিতে সানা:
-                </div>
-                <div class="section arabic-verse">
-                    سُبْحَا نَكَ اَللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَا لَى جَدُّكَ وَجَلَّ ثَنَاءُكَ
-                    وَلاَ اِلَهَ غَيْرُكَ
-                </div>
-                <div class="section english-translation">
-                    "Glory be to You O Allah, and all praise is Yours. Blessed is Your name and Exalted is Your Majesty.
-                    Glorious is Your praise and there is no god but You."
-                </div>
-                <div class="section bangla-translation">
-                    বাংলা উচ্চারণ:
-                    <br>
+                    <br/>
+                    আরবিতে সানা:</div>
+            <div class="section arabic-verse">سُبْحَا نَكَ اَللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَا لَى جَدُّكَ وَجَلَّ ثَنَاءُكَ
+                    وَلاَ اِلَهَ غَيْرُكَ</div>
+            <div class="section english-translation">"Glory be to You O Allah, and all praise is Yours. Blessed is Your name and Exalted is Your Majesty.
+                    Glorious is Your praise and there is no god but You."</div>
+            <div class="section bangla-translation">বাংলা উচ্চারণ:
+                    <br/>
                     "সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারা কাসমুকা ওয়া তায়ালা জাদ্দুকা, ওয়া জাল্লা
-                    ছানাউকা ওয়া লা ইলাহা গাইরুকা।"
-                </div>
+                    ছানাউকা ওয়া লা ইলাহা গাইরুকা।"</div>
+        </div>
 
-
-
-            </div>
-            <br>
-            <div class="dua-card">
-                <h2>২</h2>
-                <div class="section bangla-translation">
-                    দ্বিতীয় তাকবীর বলে দরুদ শরীফ পড়তে হবে যেটা সাধারন নামাজে তাশাহুদের পর পড়া হয়।
-                    <br>
-                    দরুদ শরীফ:
-                </div>
-                <div class="section arabic-verse">
-                    اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى
+        <div class="dua-card">
+            <h2 class="card-heading">২</h2>
+            <div class="section bangla-translation">দ্বিতীয় তাকবীর বলে দরুদ শরীফ পড়তে হবে যেটা সাধারন নামাজে তাশাহুদের পর পড়া হয়।
+                    <br/>
+                    দরুদ শরীফ:</div>
+            <div class="section arabic-verse">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى
                     آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ
 
                     اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى
-                    آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ
-                </div>
-                <div class="section english-translation">
-                    "O Allah, let Your peace come upon Muhammad and the family of Muhammad, as you sent peace upon
-                    Ibrahim and the family of Ibrahim. Truly, You are Praiseworthy and Glorious."
-                </div>
-                <div class="section bangla-translation">
-                    উচ্চারণ:
-                    <br>
+                    آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+            <div class="section english-translation">"O Allah, let Your peace come upon Muhammad and the family of Muhammad, as you sent peace upon
+                    Ibrahim and the family of Ibrahim. Truly, You are Praiseworthy and Glorious."</div>
+            <div class="section bangla-translation">উচ্চারণ:
+                    <br/>
                     "আল্লাহুম্মা সাল্লিআলা মুহাম্মাদি ওয়া আলা আলি মুম্মাদিন কামা সাল্লাইতা আলা ইব্রাহিমা ওয়া আলা আলি
                     ইব্রাহিমা ইন্নাকা হামিদুম্মাজীদ। আল্লাহুম্মা বারিক আলা মুহাম্মাদিন ওয়া আলা আলি মুহাম্মাদিন কামা
-                    বারাকতা আলা ইব্রাহিমা ওয়া আলা আলি ইব্রাহিমা ইন্নাকা হামীদুম্মাজীদ।"
-                </div>
+                    বারাকতা আলা ইব্রাহিমা ওয়া আলা আলি ইব্রাহিমা ইন্নাকা হামীদুম্মাজীদ।"</div>
+        </div>
 
-            </div>
-            <br>
-            <div class="dua-card">
-                <h2>৩</h2>
-                <div class="section bangla-translation">
-
-                    তৃতীয় তাকবীর আদায় করে জানাজার দোয়া পড়তে হয়।
-                    <br>
-                    জানাজার দোয়া:
-                </div>
-                <div class="section arabic-verse">
-                    اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيْرِنَا وَكَبِيْرِنَا
+        <div class="dua-card">
+            <h2 class="card-heading">৩</h2>
+            <div class="section bangla-translation">তৃতীয় তাকবীর আদায় করে জানাজার দোয়া পড়তে হয়।
+                    <br/>
+                    জানাজার দোয়া:</div>
+            <div class="section arabic-verse">اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيْرِنَا وَكَبِيْرِنَا
                     وَذَكَرِنَا وَأُنْثَانَا اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ وَمَنْ
-                    تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ
-                </div>
-                <div class="section english-translation">
-                    "O Allah, forgive our living and our dead, those present and those absent, our young and our old,
+                    تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ</div>
+            <div class="section english-translation">"O Allah, forgive our living and our dead, those present and those absent, our young and our old,
                     our males and our females. O Allah, whomsoever You keep alive, keep him alive on Islam, and
-                    whomsoever You take away, take him away on Faith."
-                </div>
-                <div class="section bangla-translation">
-                    উচ্চারণ:
-                    <br>
+                    whomsoever You take away, take him away on Faith."</div>
+            <div class="section bangla-translation">উচ্চারণ:
+                    <br/>
                     "আল্লাহুম্মাগফিরলি হাইয়্যেনা ওয়া মাইয়্যিতিনা ওয়া শাহিদিনা ওয়া গায়িইবিনা ও ছাগীরিনা ও কাবীরিনা
                     ও যাকারিনা ও উনছানা। আল্লাহুম্মা মান আহইয়াইতাহু মিন্না ফাআহয়িহি আলাল ইসলামী ওয়া মান তাওয়াফ
                     ফাইতাহু মিন্না ফাতাওয়াফ ফাহু আলাল ঈমান বেরাহমাতিকা ইয়া আর হামার রাহীমিন।"
-                    <br>
-                    ⭐ তবে নাবালক ছেলের ক্ষেত্রে জানাজার দোয়া পড়তে হবে,
-                </div>
-
-
-                <div class="section arabic-verse">
-                    اَللَّهُمَّ اجْعَلْهُ لَنَا فَرْطًا وْاَجْعَلْهُ لَنَا اَجْرًا وَذُخْرًا وَاجْعَلْهُ لَنَا شَافِعًا
-                    وَمُشَفَّعًا
-
-                </div>
-                <div class="section english-translation">
-                    "O Allah, make him a forerunner for us, and make him a reward and a treasure for us, and make him an
-                    intercessor and one whose intercession is accepted."
-                </div>
-                <div class="section bangla-translation">
-
-                    উচ্চারণ:
-                    <br>
+                    <br/>
+                    ⭐ তবে নাবালক ছেলের ক্ষেত্রে জানাজার দোয়া পড়তে হবে,</div>
+            <div class="section arabic-verse">اَللَّهُمَّ اجْعَلْهُ لَنَا فَرْطًا وْاَجْعَلْهُ لَنَا اَجْرًا وَذُخْرًا وَاجْعَلْهُ لَنَا شَافِعًا
+                    وَمُشَفَّعًا</div>
+            <div class="section english-translation">"O Allah, make him a forerunner for us, and make him a reward and a treasure for us, and make him an
+                    intercessor and one whose intercession is accepted."</div>
+            <div class="section bangla-translation">উচ্চারণ:
+                    <br/>
                     "আল্লাহুম্মাজ আল হুলানা ফারতাও ওয়াজ আল হুলানা আজরাও ওয়া যুখরাঁও ওয়াজ আলহুলানা শাফিয়াও ওয়া
                     মুশাফ্ফায়ান।"
-                    <br>
-                    ⭐ নাবালিকা মেয়ের ক্ষেত্রে জানাজার দোয়া পড়তে হবে,
-                </div>
-
-
-                <div class="section arabic-verse">
-                    اللَّهُمَّ اجْعَلْهَا لَنَا فَرْطًا وَاجْعَلْهَا لَنَا اَجْرًا وَذُخْرًاوَاجْعَلْهَا لَنَا شَافِعَةً
-                    وَمُشَفَّعَة
-                </div>
-                <div class="section english-translation">
-                    "O Allah, make her a forerunner for us, and make her a reward and a treasure for us, and make her an
-                    intercessor and one whose intercession is accepted."
-                </div>
-                <div class="section bangla-translation">
-                    উচ্চারণ:
-                    <br>
+                    <br/>
+                    ⭐ নাবালিকা মেয়ের ক্ষেত্রে জানাজার দোয়া পড়তে হবে,</div>
+            <div class="section arabic-verse">اللَّهُمَّ اجْعَلْهَا لَنَا فَرْطًا وَاجْعَلْهَا لَنَا اَجْرًا وَذُخْرًاوَاجْعَلْهَا لَنَا شَافِعَةً
+                    وَمُشَفَّعَة</div>
+            <div class="section english-translation">"O Allah, make her a forerunner for us, and make her a reward and a treasure for us, and make her an
+                    intercessor and one whose intercession is accepted."</div>
+            <div class="section bangla-translation">উচ্চারণ:
+                    <br/>
                     "আল্লাহুম্মাজ আলহা লানা ফারতাও ওয়াজ আলহা লানা আজরাও ওয়া যুখরাও ওয়াজ আলহা লানা শাফিয়াও ওয়া মুশাফ
-                    ফায়ান।"
-                </div>
+                    ফায়ান।"</div>
+        </div>
 
-            </div>
-            <br>
-            <div class="dua-card">
-                <h2>৪</h2>
-                <div class="section bangla-translation">
-                    এরপর চতুর্থ তাকবীর দিয়ে একটু নীরব থেকে ডানে এবং বামে সালাম ফিরিয়ে নামাজ শেষ করতে হবে।
-                    <br><br>
+        <div class="dua-card">
+            <h2 class="card-heading">৪</h2>
+            <div class="section bangla-translation">এরপর চতুর্থ তাকবীর দিয়ে একটু নীরব থেকে ডানে এবং বামে সালাম ফিরিয়ে নামাজ শেষ করতে হবে।
+                    <br/><br/>
 
                     যদি কারো নামাজে আসতে দেরি হয়ে যায়, তবে ইমাম সাহেবকে অনুসরণ করতে হবে। সম্ভব হলে চার তাকবীর আদায়
                     করে নিতে হবে, তা যদি সম্ভব না হয়, তবে ইমাম সাহবকে অনুসরণ করে সালাম ফিরিয়ে নিয়ে জানাজা নামাজ
-                    সম্পন্ন করবেন। জানাজা নামাজ জামাতে আদায় করতে হয়,তাই এটি কাজা পড়ার সুযোগ নেই।
-                </div>
-
-            </div>
+                    সম্পন্ন করবেন। জানাজা নামাজ জামাতে আদায় করতে হয়,তাই এটি কাজা পড়ার সুযোগ নেই।</div>
         </div>
-
     </div>
 
     <footer>
-
         <p class="text" style="color: gold; font-weight: bold; margin: 0;">السلام عليكم ورحمة الله وبركاته</p>
     </footer>
-
-
-
-
 
     <script>
         function toggleMobileMenu() {
             var menu = document.getElementById('mobile-menu-list');
             menu.classList.toggle('show');
         }
-        function toggleMobileSub(e) {
+        function toggleMobileSub(e, id) {
             e.preventDefault();
-            var sub = document.getElementById('mobile-sub');
-            sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            var targetId = id || 'mobile-sub';
+            var sub = document.getElementById(targetId);
+            if (sub) {
+                sub.style.display = sub.style.display === 'block' ? 'none' : 'block';
+            }
         }
         window.onclick = function (event) {
             if (!event.target.matches('.hamburger') && !event.target.closest('#mobile-menu-list')) {
                 var menu = document.getElementById('mobile-menu-list');
-                if (menu.classList.contains('show')) {
+                if (menu && menu.classList.contains('show')) {
                     menu.classList.remove('show');
                 }
             }
@@ -277,5 +212,4 @@
     </script>
 
 </body>
-
 </html>
